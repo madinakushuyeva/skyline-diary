@@ -2,10 +2,11 @@
 
 Your sky, every day: a daily astrology forecast from your birth chart, a diary checked against the sky, the Wheel of the Year planner and a wish map.
 
-- `index.html` — landing page (English) with pricing and the Premium waitlist.
-- `app/` — the app itself. It works fully in the browser: data stays on the user's device, and it can be installed on a phone ("Add to Home Screen") and works offline.
+- `index.html` — the app itself, on the main page. It works fully in the browser: data stays on the user's device, and it can be installed on a phone ("Add to Home Screen") and works offline.
+- `about/` — landing page (English) with features, pricing and the Premium waitlist.
+- `config.js` — settings shared by both pages (waitlist address).
 - `img/` — icons, logo, app screenshots.
-- `source/` — app source files. Run `python3 source/build.py && python3 source/build_site.py` to rebuild `app/`.
+- `source/` — app source files. Run `python3 source/build.py && python3 source/build_site.py` to rebuild the app.
 
 ## Publishing on GitHub Pages
 
@@ -16,8 +17,8 @@ Your sky, every day: a daily astrology forecast from your birth chart, a diary c
 
 ## Waitlist
 
-The form on the landing page sends emails to [Formspree](https://formspree.io) (free up to 50 sign-ups a month).
-Create a form there and paste its address into `index.html`, in the line `const WAITLIST_ENDPOINT = "";`.
+The waitlist forms (in the app's Premium box and on the About page) send emails to [Formspree](https://formspree.io) (free up to 50 sign-ups a month).
+Create a form there and paste its address into `config.js`: `window.SD_WAITLIST = "https://formspree.io/f/...";`.
 
 ## Not in this version yet
 
