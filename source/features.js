@@ -43,7 +43,7 @@ const getSample=async()=>{if(sampleNS===undefined){try{sampleNS=await window.cla
 const aiMsg=x=>U(x&&x.code==="rate_limited"?"aiRate":"aiErr");
 const natKey=p=>[p.date,p.time,p.noTime,p.lat,p.lon].join("|");
 function natalBrief(p){const N=natal(p),nm={sun:"Sun",moon:"Moon",mercury:"Mercury",venus:"Venus",mars:"Mars",jupiter:"Jupiter",saturn:"Saturn",asc:"Ascendant",mc:"Midheaven"},S=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
- return Object.keys(nm).filter(k=>N[k]!=null).map(k=>nm[k]+": "+S[sign(N[k])]+" "+Math.floor(N[k]%30)+"°"+(N.asc!=null&&k!=="asc"&&k!=="mc"?", house "+(Math.floor(((N[k]-N.asc)%360+360)%360/30)+1):"")).join("; ")+(p.noTime?" (birth time unknown: no houses or Ascendant)":"")}
+ return Object.keys(nm).filter(k=>N[k]!=null).map(k=>nm[k]+": "+S[sign(N[k])]+" "+Math.floor(N[k]%30)+"°"+(N.asc!=null&&k!=="asc"&&k!=="mc"?", house "+(houseIdx(N[k],N)+1):"")).join("; ")+(p.noTime?" (birth time unknown: no houses or Ascendant)":"")}
 const langName=()=>aiLang();
 
 /* ---------- today extras ---------- */
@@ -170,7 +170,7 @@ clientsH:"Clients",noClients:"No requests yet.",waiting:n=>n+" awaiting answer",
 let isAdmin=false,astroMode="client",myDoc=null,myReplies=[],astroProf=null,clients=[],answered={},selClient=null,clientReplies=[],unRep=null,liveReady=false;
 const linkify=s=>esc(s).replace(/https:\/\/[^\s<]+/g,u=>`<a class="lnk" href="${u}" target="_blank" rel="noopener">${u}</a>`);
 const fmtDT=ms=>new Date(ms).toLocaleString(T.loc,{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
-function chartText(p){const N=natal(p),k=["sun","moon","mercury","venus","mars","jupiter","saturn"];const parts=k.map(x=>T.pl[x]+" "+T.signP[sign(N[x])]+" "+deg(N[x])+(N.asc!=null?", "+(Math.floor(((N[x]-N.asc)%360+360)%360/30)+1)+(lang==="ru"?"-й дом":" house"):""));if(N.asc!=null)parts.push(U("Asc")+" "+T.signP[sign(N.asc)]+" "+deg(N.asc));return parts.join("; ")}
+function chartText(p){const N=natal(p),k=["sun","moon","mercury","venus","mars","jupiter","saturn"];const parts=k.map(x=>T.pl[x]+" "+T.signP[sign(N[x])]+" "+deg(N[x])+(N.asc!=null?", "+(houseIdx(N[x],N)+1)+(lang==="ru"?"-й дом":" house"):""));if(N.asc!=null)parts.push(U("Asc")+" "+T.signP[sign(N.asc)]+" "+deg(N.asc));return parts.join("; ")}
 const birthText=p=>parseYmd(p.date).toLocaleDateString(T.loc,{day:"numeric",month:"long",year:"numeric"})+", "+(p.noTime?U("timeUnknown"):p.time)+", "+cityName(p)+(p.cc?", "+regionN(p.cc):"");
 function liveInit(u){(async()=>{try{isAdmin=!!(await u.canEdit())}catch(e){isAdmin=false}liveReady=true;
  db.doc("astro/profile").onSnapshot(s=>{astroProf=s.exists?{...s.data()}:null;if(cur==="astro")renderAstro()},()=>{});

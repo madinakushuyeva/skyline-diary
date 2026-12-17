@@ -2,12 +2,12 @@
 // the Premium waitlist inside the paywall, and a link to the About page.
 if(window.SD_STANDALONE){
  Object.assign(L.ru.ui,{liveOff:"Консультации астрологов откроются вместе с аккаунтами. Оставьте почту в блоке Premium, и мы напишем, когда запись откроется.",
-  foot:"Прогнозы построены по астрологической традиции и носят развлекательный характер. Ранняя версия: данные хранятся только в этом браузере, оплата пока не подключена. Данные о городах: GeoNames, лицензия CC BY 4.0.",
+  foot:"Прогнозы построены по астрологической традиции и носят развлекательный характер. Ранняя версия: данные хранятся только в этом браузере, оплата пока не подключена. Расчёт планет и домов: Swiss Ephemeris (Astrodienst AG), лицензия AGPL-3.0. Данные о городах: GeoNames, лицензия CC BY 4.0.",
   tryPrem:"Открыть Premium бесплатно",earlyNote:"В ранней версии Premium бесплатный. Оставьте почту — при запуске подарим 7 дней и напишем, когда откроются аккаунты и астрологи.",
   wlPh:"Ваша почта",wlBtn:"В список ожидания",wlOk:"Готово, вы в списке. Напишем при запуске.",wlBad:"Введите корректный адрес почты.",wlSoon:"Список ожидания откроется через несколько дней.",wlErr:"Не получилось отправить. Попробуйте через минуту.",
   aboutL:"О Skyline Diary",pricesL:"Цены"});
  Object.assign(L.en.ui,{liveOff:"Astrologer consultations open together with accounts. Leave your email in the Premium box and we'll write when booking opens.",
-  foot:"Forecasts follow astrological tradition and are for entertainment. Early version: your data stays in this browser only, and payments aren't connected yet. City data: GeoNames, CC BY 4.0.",
+  foot:"Forecasts follow astrological tradition and are for entertainment. Early version: your data stays in this browser only, and payments aren't connected yet. Planet and house calculations: Swiss Ephemeris (Astrodienst AG), AGPL-3.0. City data: GeoNames, CC BY 4.0.",
   tryPrem:"Unlock Premium for free",earlyNote:"Premium is free in this early version. Leave your email: we'll give you 7 days free at launch and write when accounts and astrologers open.",
   wlPh:"Your email",wlBtn:"Join the waitlist",wlOk:"Done, you're on the list. We'll write at launch.",wlBad:"Please enter a valid email address.",wlSoon:"The waitlist opens in a few days.",wlErr:"Couldn't send. Please try again in a minute.",
   aboutL:"About Skyline Diary",pricesL:"Pricing"});

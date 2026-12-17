@@ -23,6 +23,7 @@ head_extra = """<meta name="description" content="Daily astrology forecast from 
 html = html.replace("<head>\n", "<head>\n" + head_extra, 1)
 shim = """<script src="config.js"></script>
 <script>window.SD_STANDALONE=1;
+window.SD_SWE_URL=new URL("vendor/swisseph/swisseph-browser.js",location.href).href;
 window.claude={use:async function(cap){if(cap!=="downloads")return null;return{save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download=o.filename||"download";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}}};
 if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
@@ -30,6 +31,11 @@ if("serviceWorker" in navigator)addEventListener("load",function(){navigator.ser
 i = html.index("<script>{")
 html = html[:i] + shim + html[i:]
 open(os.path.join(APP, "index.html"), "w", encoding="utf-8").write(html)
+# Swiss Ephemeris (AGPL-3.0), served from the site itself
+VD = os.path.join(OUT, "vendor", "swisseph")
+os.makedirs(VD, exist_ok=True)
+for f in ("swisseph-browser.js", "swisseph.js", "swisseph.wasm", "LICENSE"):
+    shutil.copy(os.path.join(SRC, "vendor", "swisseph", f), os.path.join(VD, f))
 if os.path.exists(os.path.join(SRC, "cities.json")):
     shutil.copy(os.path.join(SRC, "cities.json"), os.path.join(APP, "cities.json"))
 
@@ -51,8 +57,8 @@ open(os.path.join(APP, "manifest.webmanifest"), "w").write("""{
 """)
 
 # Offline support: the page itself is network-first (updates show at once), other files cache-first.
-open(os.path.join(APP, "sw.js"), "w").write("""const C="sd-v3";
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","cities.json","manifest.webmanifest","config.js"])));self.skipWaiting()});
+open(os.path.join(APP, "sw.js"), "w").write("""const C="sd-v4";
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./","cities.json","manifest.webmanifest","config.js","vendor/swisseph/swisseph-browser.js","vendor/swisseph/swisseph.js","vendor/swisseph/swisseph.wasm"])));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);
  if(r.mode==="navigate"||u.pathname.endsWith("/config.js")){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==="navigate"?caches.match("./"):undefined))));return}

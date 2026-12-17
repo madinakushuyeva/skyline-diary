@@ -71,7 +71,7 @@ setInterval(()=>{if(!plSynced&&db&&uid)planSync()},1500);
 const toneCache={};
 function houseTones(y){const key=natKey(profile)+"|"+y;if(toneCache[key])return toneCache[key];const N=natal(profile),asc=N.asc!=null?N.asc:Math.floor(N.sun/30)*30;
  const W={jupiter:3,venus:1,sun:.7,saturn:-1.5,mars:-.5},out=[];for(let h=0;h<12;h++)out.push(Array.from({length:12},()=>({v:0,pl:{}})));
- for(let m=0;m<12;m++)for(const d of [5,15,25]){const p=positions(new Date(y,m,d,12).getTime());for(const k in W){const h=Math.floor((((p[k]-asc)%360)+360)%360/30),c=out[h][m];c.v+=W[k]/3;c.pl[k]=(c.pl[k]||0)+1}}
+ for(let m=0;m<12;m++)for(const d of [5,15,25]){const p=positions(new Date(y,m,d,12).getTime());for(const k in W){const h=houseIdx(p[k],N,asc),c=out[h][m];c.v+=W[k]/3;c.pl[k]=(c.pl[k]||0)+1}}
  for(const row of out)for(const c of row)c.t=c.v>=1.5?1:c.v<=-1?-1:0;
  return toneCache[key]=out}
 function runs(y,h,t){const row=houseTones(y)[h-1],res=[];let s=-1;for(let m=0;m<=12;m++){const g=m<12&&row[m].t===t;if(g&&s<0)s=m;if(!g&&s>=0){res.push([s,m-1]);s=-1}}return res}

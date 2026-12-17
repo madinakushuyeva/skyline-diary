@@ -56,12 +56,12 @@ function wishWins(Y){const key=natKey(profile)+"|"+Y;if(nmCache[key])return nmCa
  const N=natal(profile),asc=N.asc!=null?N.asc:Math.floor(N.sun/30)*30,[,bm,bd]=profile.date.split("-").map(Number);
  const nms=newMoonsIn(new Date(Y-1,11,1).getTime(),new Date(Y,10,30,23).getTime());
  const first=new Set([Y-1,Y].map(yy=>nms.findIndex(n=>n.t>=new Date(yy,bm-1,bd).getTime())).filter(i=>i>=0));
- const wins=nms.map((n,i)=>{const h=Math.floor((((n.lon-asc)%360)+360)%360/30)+1,sg=sign(n.lon),r=[];let sc=1;
+ const wins=nms.map((n,i)=>{const h=houseIdx(n.lon,N,asc)+1,sg=sign(n.lon),r=[];let sc=1;
   if(h===11){sc+=3;r.push("r11")}else if(h===5){sc+=1.2;r.push("r5")}else if(h===2){sc+=.8;r.push("r2")}
   if(first.has(i)){sc+=2.2;r.push("rBday")}
   if(sg===1||sg===6){sc+=1.5;r.push("rVen")}else if(sg===8||sg===11){sc+=1.2;r.push("rJupS")}
   const d=Math.abs(wrap360(n.jup-n.lon));if(d<8||Math.abs(d-120)<6||Math.abs(d-60)<4){sc+=1;r.push("rJupA")}
-  {const jd=(((n.jup-asc)%360)+360)%360;if(jd>=300&&jd<330){sc+=1.5;r.push("rJup11")}}if(0){sc+=1.5;r.push("rJup11")}
+  {if(houseIdx(n.jup,N,asc)===10){sc+=1.5;r.push("rJup11")}}if(0){sc+=1.5;r.push("rJup11")}
   const cd=new Date(n.t+8*36e5),cm=cd.getUTCMonth(),cdd=cd.getUTCDate(),cny=cd.getUTCFullYear()===Y&&((cm===0&&cdd>=21)||(cm===1&&cdd<=20));if(cny){sc+=2.5;r.unshift("rCny")}
   if(!r.length)r.push("rBase");return {t:n.t,e:n.t+(cny?14.8:3)*864e5,h,sg,sc,r,cny}});
  const mx=Math.max(...wins.map(w=>w.sc));wins.forEach(w=>w.rank=w.cny||w.sc>=mx-.01?3:w.sc>=1+(mx-1)*.5?2:1);
