@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Diary — your sky, every day</title>
+<meta name="description" content="A daily forecast built from your real birth chart, a diary that checks your days against the sky, a yearly planner and a wish map timed to the new moon.">
+<meta name="theme-color" content="#faf7fd">
+<meta property="og:title" content="Skyline Diary — your sky, every day">
+<meta property="og:description" content="Daily forecast from your birth chart, a diary checked against the sky, a yearly planner and live astrologers.">
+<meta property="og:image" content="img/shot-today.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7fd;--card:#efe8f9;--line:rgba(58,36,82,.13);--ink:#2d1f3f;--mute:#6c5d80;--acc:#7656b0;--mint:#c6eedf;--lav:#e3d8f5;--good:#1f8a72}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,20px)}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn-p{background:var(--acc);color:#fff;box-shadow:0 10px 24px rgba(118,86,176,.28)}
+.btn-g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible{outline:3px solid #b9a3e6;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(250,247,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:700;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand span{color:var(--acc);font-weight:500}
+.brand img{width:40px;height:40px}
+header nav{display:flex;gap:22px;font-size:15px}
+header nav a{text-decoration:none;color:var(--mute)}
+header nav a:hover{color:var(--ink)}
+header .btn{min-height:44px;padding:8px 18px}
+/* sky */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9cdd8;box-shadow:0 0 6px #fff;animation:tw 4s ease-in-out infinite}
+.sky .pl{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9cdf1 55%,#b7a4e0);opacity:.75;animation:fl 14s ease-in-out infinite}
+.sky .pl.m{background:radial-gradient(circle at 35% 30%,#fff,#cdeee2 55%,#9fd8c4)}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* hero */
+.hero{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,80px);background:linear-gradient(180deg,#f3ecfc 0%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);margin:22px 0 32px;max-width:560px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+.phone{width:min(330px,80vw);margin:0 auto;border-radius:44px;padding:10px;background:#fff;box-shadow:0 30px 80px rgba(45,31,63,.18),0 0 0 1px var(--line)}
+.phone img{display:block;width:100%;height:auto;border-radius:34px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+/* features */
+section{padding:clamp(56px,8vw,110px) 0}
+.sec-h{max-width:720px;margin-bottom:48px}
+.sec-h p{margin-top:16px;color:var(--mute);font-size:19px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center;padding:36px 0}
+.feat+.feat{border-top:1px solid var(--line)}
+.feat.rev .txt{order:2}
+.feat .txt p{margin-top:14px;color:var(--mute)}
+.feat ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{padding-left:28px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.feat .phone{width:min(300px,76vw)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--mint);color:#1d4f43;margin-bottom:14px}
+.tag.p{background:var(--lav);color:#4a3870}
+/* pricing */
+.pricing{background:linear-gradient(180deg,var(--bg),#f1eafb)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.plan.hl{border:2px solid var(--acc);box-shadow:0 20px 50px rgba(118,86,176,.16);position:relative}
+.plan .badge{position:absolute;top:-13px;left:30px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.price{font-family:Marcellus,serif;font-size:46px;line-height:1}
+.price small{font-family:Manrope,sans-serif;font-size:15px;color:var(--mute)}
+.plan ul{margin:6px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--ink);font-size:15px}
+.plan .alt{font-size:15px}
+.plan .alt b{color:var(--good)}
+.plan .btn{margin-top:auto}
+.cons{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 30px}
+.cons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 28px;margin-top:16px;font-size:15px}
+.cons-grid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}
+.cons-grid b{white-space:nowrap}
+/* waitlist */
+.wl{position:relative;background:#2d1f3f;color:#f3eefa;border-radius:32px;padding:clamp(36px,6vw,64px);overflow:hidden}
+.wl h2{color:#fff}
+.wl p{color:#cdbfe6;margin-top:14px;max-width:560px}
+.wl form{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;max-width:560px;position:relative;z-index:1}
+.wl input[type=email]{flex:1 1 240px;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:0 22px;font:inherit}
+.wl input::placeholder{color:#b8a9d4}
+.wl .btn-p{background:#c6eedf;color:#1d4f43;box-shadow:none}
+.wl .small{font-size:13px;color:#a998c8;margin-top:14px;position:relative;z-index:1}
+.wl .msg{margin-top:14px;font-weight:700;position:relative;z-index:1}
+.wl .sky i{background:#e7e9ef}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:28px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;gap:10px}
+@media(max-width:900px){
+ .hero .wrap,.feat{grid-template-columns:1fr}
+ .feat.rev .txt{order:0}
+ .plans,.faq{grid-template-columns:1fr}
+ header nav{display:none}
+}
+@media(max-width:900px){.hero .sky .pl{opacity:.3}}
+@media(max-width:420px){.brand{font-size:19px}.brand img{width:34px;height:34px}header .btn{padding:8px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.sky i,.sky .pl{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top" aria-label="Skyline Diary home"><img src="img/logo.svg" alt="">skyline <span>diary</span></a>
+ <nav aria-label="Sections"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+ <a class="btn btn-p" href="app/">Open the app</a>
+</div></header>
+
+<main id="top">
+<div class="hero">
+ <div class="sky" id="sky1" aria-hidden="true"></div>
+ <div class="wrap">
+  <div>
+   <span class="kick">Astrology, personal and practical</span>
+   <h1>Your sky,<br>every day.</h1>
+   <p class="lead">A daily forecast built from your real birth chart, a diary that checks your days against the sky, and a planner for the whole year ahead.</p>
+   <div class="ctas"><a class="btn btn-p" href="app/">Get my free forecast</a><a class="btn btn-g" href="#waitlist">Join the Premium waitlist</a></div>
+   <p class="note">Free to try. No sign-up: your data stays in your browser.</p>
+  </div>
+  <div class="phone"><img src="img/shot-today.jpg" alt="Skyline Diary daily forecast screen with a natal chart wheel" width="390" height="844"></div>
+ </div>
+</div>
+
+<section id="features"><div class="wrap">
+ <div class="sec-h"><h2>More than a horoscope</h2><p>Your date, time and city of birth become a real natal chart. Every day we compare it with the current sky and tell you what it means for you.</p></div>
+
+ <div class="feat">
+  <div class="txt"><span class="tag">Free</span><h3>A forecast that is actually yours</h3>
+   <p>Not a sun-sign column. Planetary positions are calculated for your birth moment and compared with today's sky.</p>
+   <ul><li>Daily tone of the day and the main influences</li><li>Moon phase and Moon sign for every day</li><li>A 7-day outlook and a monthly calendar of best days</li></ul></div>
+  <div class="phone"><img src="img/shot-calendar.jpg" alt="Calendar with a 7-day outlook and a month of day scores" width="390" height="844"></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><span class="tag p">Premium</span><h3>A diary checked against the sky</h3>
+   <p>Write down your mood, emotions and events. AI compares each day with its forecast and shows how closely the sky matched your life.</p>
+   <ul><li>Match score for every entry</li><li>Patterns: which transits affect you most</li><li>Forecasts for five life areas, every day</li></ul></div>
+  <div class="phone"><img src="img/shot-diary.jpg" alt="Diary entry form with mood and emotions" width="390" height="844"></div>
+ </div>
+
+ <div class="feat">
+  <div class="txt"><span class="tag p">Premium</span><h3>The wheel of the year and a wish map</h3>
+   <p>Set goals across the 12 houses of your chart, check in once a month and see your year in review. Build a wish map when the sky supports it.</p>
+   <ul><li>Best and harder windows for every area of life</li><li>A wish map that opens at the new moon, with a special window at Chinese New Year</li><li>A yearly PDF plan and a shareable year card</li></ul></div>
+  <div class="phone"><img src="img/shot-planner.jpg" alt="Wheel of the year planner with 12 houses" width="390" height="844"></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><span class="tag p">Coming with accounts</span><h3>Real astrologers, not a chatbot</h3>
+   <p>When you want depth, book a professional astrologer: a written reading or a video call.</p>
+   <ul><li>Natal chart, life purpose, solar return, year ahead</li><li>Couple compatibility, choosing a date, relocation</li><li>15% off every consultation with Premium</li></ul></div>
+  <div class="phone"><img src="img/shot-astro.jpg" alt="Catalogue of astrologer consultations with prices" width="390" height="844"></div>
+ </div>
+</div></section>
+
+<section class="pricing" id="pricing"><div class="wrap">
+ <div class="sec-h"><h2>Simple pricing</h2><p>Start free. Upgrade when you want the full picture.</p></div>
+ <div class="plans">
+  <div class="plan"><h3>Free</h3><div class="price">$0</div>
+   <ul><li>Daily forecast from your chart</li><li>7-day outlook</li><li>Moon phases</li><li>Any language</li></ul>
+   <a class="btn btn-g" href="app/">Start free</a></div>
+  <div class="plan hl"><span class="badge">Best value</span><h3>Premium</h3><div class="price">$59.99 <small>/ year</small></div>
+   <p class="alt"><b>Save 50%</b> · or $9.99 a month</p>
+   <ul><li>Five life areas every day</li><li>Monthly calendar of best days</li><li>Diary with AI match and patterns</li><li>Wheel of the year and wish map</li><li>Forecasts for people close to you</li><li>15% off consultations</li></ul>
+   <a class="btn btn-p" href="#waitlist">First 7 days free — join the waitlist</a></div>
+  <div class="plan"><h3>Consultations</h3><div class="price">from $19</div>
+   <ul><li>Live professional astrologers</li><li>Written readings or video calls</li><li>Pay per consultation, no subscription needed</li></ul>
+   <a class="btn btn-g" href="#consult">See all prices</a></div>
+ </div>
+ <div class="cons" id="consult"><h3>Consultation prices</h3><p class="mute" style="font-size:15px;margin-top:6px">Written reading / video call, 60 min. Premium members save 15%.</p>
+  <div class="cons-grid">
+   <div><span>A question to an astrologer</span><b>$19</b></div>
+   <div><span>Natal chart reading</span><b>$69 / $119</b></div>
+   <div><span>Life purpose and career</span><b>$69 / $119</b></div>
+   <div><span>Solar return</span><b>$79 / $129</b></div>
+   <div><span>Year ahead</span><b>$89 / $139</b></div>
+   <div><span>One life area</span><b>$39 / $79</b></div>
+   <div><span>Couple compatibility</span><b>$79 / $129</b></div>
+   <div><span>Choosing a date</span><b>$39</b></div>
+   <div><span>Relocation</span><b>$69 / $119</b></div>
+  </div></div>
+</div></section>
+
+<section id="waitlist"><div class="wrap">
+ <div class="wl"><div class="sky" id="sky2" aria-hidden="true"></div>
+  <h2 style="position:relative">Be first when Premium opens</h2>
+  <p style="position:relative">Accounts, Premium and live astrologers are on their way. Leave your email and get your first 7 days free at launch.</p>
+  <form id="wlForm" novalidate>
+   <label for="wlEmail" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email</label>
+   <input id="wlEmail" name="email" type="email" required placeholder="your@email.com" autocomplete="email">
+   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+   <button class="btn btn-p" type="submit">Join the waitlist</button>
+  </form>
+  <p class="msg" id="wlMsg" role="status" aria-live="polite"></p>
+  <p class="small">We'll only email you about the launch. Unsubscribe any time.</p>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+ <div class="sec-h"><h2>Questions</h2></div>
+ <div class="faq">
+  <details><summary>How is the forecast calculated?</summary><p>From the real positions of the Sun, Moon and planets at your birth and today, compared through the classic aspects. Birth time adds the Ascendant and the houses.</p></details>
+  <details><summary>Where is my data stored?</summary><p>In this early version, only in your own browser. Nothing is sent to a server. Accounts with sync across devices come with Premium.</p></details>
+  <details><summary>Do I need my exact birth time?</summary><p>It helps, but it isn't required. Without it, the forecast uses planetary positions only and skips the houses.</p></details>
+  <details><summary>Which languages are supported?</summary><p>English and Russian now. With accounts, the app can be translated into any language.</p></details>
+  <details><summary>Can I install it on my phone?</summary><p>Yes. Open the app in Safari or Chrome and choose "Add to Home Screen". It then works like an app, even offline.</p></details>
+  <details><summary>Is astrology a science?</summary><p>No. Skyline Diary follows astrological tradition and is meant for reflection and entertainment, not for medical, legal or financial decisions.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>Skyline Diary follows astrological tradition and is for entertainment and self-reflection.</p>
+ <p>City data: <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p>
+ <p>© 2026 Skyline Diary</p>
+</div></footer>
+
+<script>
+// Waitlist: paste your Formspree form URL here, e.g. "https://formspree.io/f/abcdwxyz"
+const WAITLIST_ENDPOINT = "";
+
+for (const [id, n] of [["sky1", 34], ["sky2", 22]]) {
+  const s = document.getElementById(id); if (!s) continue; let h = "";
+  for (let i = 0; i < n; i++) { const z = 2 + Math.random() * 2.5; h += `<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-delay:-${(Math.random()*4).toFixed(1)}s"></i>`; }
+  if (id === "sky1") h += `<span class="pl" style="width:120px;height:120px;right:6%;top:8%"></span><span class="pl m" style="width:46px;height:46px;left:4%;bottom:12%;animation-delay:-5s"></span>`;
+  s.innerHTML = h;
+}
+const f = document.getElementById("wlForm"), msg = document.getElementById("wlMsg"), em = document.getElementById("wlEmail");
+f.addEventListener("submit", async e => {
+  e.preventDefault(); msg.textContent = "";
+  if (!em.value || !em.validity.valid) { msg.textContent = "Please enter a valid email address."; em.focus(); return; }
+  if (!WAITLIST_ENDPOINT) { msg.textContent = "The waitlist opens in a few days. Please check back soon."; return; }
+  const b = f.querySelector("button"); b.disabled = true; b.textContent = "Sending…";
+  try {
+    const r = await fetch(WAITLIST_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) });
+    if (!r.ok) throw 0;
+    f.reset(); msg.textContent = "You're on the list. We'll write when Premium opens.";
+  } catch (x) { msg.textContent = "Something went wrong. Please try again in a minute."; }
+  b.disabled = false; b.textContent = "Join the waitlist";
+});
+</script>
+</body>
+</html>
