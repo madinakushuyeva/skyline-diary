@@ -25,3 +25,9 @@ Create a form there and paste its address into `config.js`: `window.SD_WAITLIST 
 Accounts and cloud sync, payments, AI features (diary match, translation into other languages) and astrologer consultations need a server. They come in the next stage (Supabase, Stripe, a Claude API proxy).
 
 City data: GeoNames, CC BY 4.0. Forecasts follow astrological tradition and are for entertainment.
+
+## License
+
+Skyline Diary is free software under the GNU Affero General Public License v3.0 (see `LICENSE`).
+Planet and house calculations use the [Swiss Ephemeris](https://www.astro.com/swisseph/) by Astrodienst AG,
+used here under the AGPL-3.0 (files in `vendor/swisseph/`). City data: GeoNames, CC BY 4.0.
