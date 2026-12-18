@@ -203,12 +203,12 @@ function applyLang(){T=L[lang];document.documentElement.lang=lang;
  if(selCity)$("fCity").value=cname(selCity);cityStat();
  if($("obErr").textContent)$("obErr").textContent="";}
 const VIEWS=["today","calendar","spheres","diary","astro","profile"];
-function route(){if(!profile){show("start");return}let v=location.hash.slice(1);if(!VIEWS.includes(v))v="today";show(v)}
-function show(v){cur=v;for(const s of document.querySelectorAll(".view"))s.classList.toggle("on",s.id==="v-"+v);
+function route(){if(!profile){show("start");return}let v=location.hash.slice(1);if(v==="start"){show("start");return}if(!VIEWS.includes(v))v="today";show(v)}
+function show(v){cur=v;{const br=document.querySelector("header .brand");if(br&&L[lang]&&L[lang].ui.logoHome)br.setAttribute("aria-label",U("logoHome"))}for(const s of document.querySelectorAll(".view"))s.classList.toggle("on",s.id==="v-"+v);
  $("nav").hidden=!profile;for(const a of document.querySelectorAll("#nav a")){if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}
  for(const l of document.querySelectorAll("[data-lock]"))l.hidden=!!(profile&&profile.premium);
  $("promo").hidden=!(v==="today"&&profile&&!profile.premium);
- if(v==="start")$("obWheel").innerHTML=wheel(null,sky(new Date()).pos);
+ if(v==="start"){$("obWheel").innerHTML=wheel(null,sky(new Date()).pos);$("obBack").hidden=!profile}
  if(v==="today")renderToday();if(v==="calendar")renderCalendar();if(v==="spheres")renderSpheres();if(v==="compat")renderCompat();if(v==="diary")renderDiary();if(v==="astro")renderAstro();if(v==="profile")renderProfile()}
 
 let mood=0;const tags=new Set(),emos=new Set();
@@ -260,3 +260,10 @@ window.addEventListener("hashchange",route);
  const es=await db.collection("data/users/"+uid+"/lists/diary").get();
  if(es.docs.length){entries=es.docs.map(s=>({...s.data()}))}else if(entries.length&&!es.metadata?.fromCache){for(const e of entries)await saveEntry(e)}
  LS.set("nb.profile",profile);LS.set("nb.entries",entries);route()}catch(e){}})();
+
+/* the logo opens the start screen with an empty form; saved data stays until a new chart is built */
+Object.assign(L.ru.ui,{obBack:"Вернуться к моему прогнозу",logoHome:"На главный экран"});Object.assign(L.en.ui,{obBack:"Back to my forecast",logoHome:"Go to the start screen"});
+{const br=document.querySelector("header .brand");br.setAttribute("role","link");br.tabIndex=0;br.setAttribute("aria-label",U("logoHome"));
+ const go=()=>{$("obForm").reset();$("fTime").disabled=false;selCity=null;$("obErr").textContent="";acClose();if(location.hash==="#start")route();else location.hash="start";scrollTo(0,0)};
+ br.addEventListener("click",go);br.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+ $("obBack").addEventListener("click",()=>{location.hash="today"})}
