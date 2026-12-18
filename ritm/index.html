@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ритм — планер дня</title>
-<meta name="claude:search" content="Планер дня «Ритм»: задачи раскладываются по шкале времени с учётом важности, срочности и часов пиковой энергии. Есть таймер фокуса, индекс продуктивности дня, серия дней, уровни и статистика за неделю. Чёрно-белый интерфейс с жёлтым акцентом, похож на тайм-блокинг планер и трекер привычек.">
+<title>Rhythm day planner</title>
+<meta name="claude:search" content="Rhythm, a day planner that lays tasks out on a timeline by importance, urgency and your peak-energy hours. It has a focus timer, a daily productivity score, streaks, levels and weekly stats. Black-and-white interface with a yellow accent, like a time-blocking planner and habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ aside{display:grid;gap:16px}
 form#add{display:grid;gap:10px}
 .field{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
 .field:focus{border-color:var(--ink)}
-.sel3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sel3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sel3 select:first-child{grid-column:1/-1}
 select.field{padding:0 8px}
 .hint{font-size:13px;color:var(--mute)}
 ul{list-style:none;margin:0;padding:0}
@@ -219,9 +219,9 @@ dialog h3{font-size:22px;margin-bottom:16px}
 </head>
 <body>
 <header class="top"><div class="wrap row">
-  <a class="brand" href="#" id="home" aria-label="Ритм"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e0e0d"/><rect x="7" y="14" width="3" height="9" rx="1.5" fill="#ffe600"/><rect x="13.5" y="7" width="3" height="16" rx="1.5" fill="#fff"/><rect x="20" y="11" width="3" height="12" rx="1.5" fill="#fff"/></svg><span>Ритм</span></a>
+  <a class="brand" href="#" id="home" aria-label="Rhythm"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0e0e0d"/><rect x="7" y="14" width="3" height="9" rx="1.5" fill="#ffe600"/><rect x="13.5" y="7" width="3" height="16" rx="1.5" fill="#fff"/><rect x="20" y="11" width="3" height="12" rx="1.5" fill="#fff"/></svg><span>Rhythm</span></a>
   <div class="hstat">
-    <div class="chip" id="streak" title="Дни подряд с индексом от 50"></div>
+    <div class="chip" id="streak" title="Days in a row with a score of 50 or more"></div>
     <div class="lvl" id="lvl"></div>
     <button class="btn y" id="probtn">Pro</button>
   </div>
@@ -231,8 +231,8 @@ dialog h3{font-size:22px;margin-bottom:16px}
 <section class="band"><div class="wrap">
   <div class="dayhead">
     <div>
-      <div class="nav"><button id="prev" aria-label="Предыдущий день">‹</button><button id="next" aria-label="Следующий день">›</button><button id="tod" class="lnk">Сегодня</button></div>
-      <h1 id="dtitle">Сегодня</h1>
+      <div class="nav"><button id="prev" aria-label="Previous day">‹</button><button id="next" aria-label="Next day">›</button><button id="tod" class="lnk">Today</button></div>
+      <h1 id="dtitle">Today</h1>
       <p class="sub mute" id="dsub"></p>
     </div>
     <div id="sampleNote"></div>
@@ -242,124 +242,124 @@ dialog h3{font-size:22px;margin-bottom:16px}
     <aside>
       <div class="card score">
         <div class="ring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" id="ringp" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b id="idx">0</b></div>
-        <div><h3 id="idxl">Индекс дня</h3><p id="idxs"></p></div>
+        <div><h3 id="idxl">Day score</h3><p id="idxs"></p></div>
       </div>
 
       <div class="card load">
-        <strong>Загрузка дня</strong>
+        <strong>Day load</strong>
         <div class="meter" id="meter"><s id="meterf" style="width:0"></s></div>
         <p id="loadt" class="mute"></p>
       </div>
 
       <form id="add" class="card" autocomplete="off">
-        <h3>Новая задача</h3>
-        <input class="field" id="a-title" placeholder="Например: Отчёт 45м 10:30 !" aria-label="Название задачи">
+        <h3>New task</h3>
+        <input class="field" id="a-title" placeholder="For example: Report 45m 10:30 !" aria-label="Task name">
         <div class="sel3">
-          <select class="field" id="a-q" aria-label="Приоритет"><option value="1">Важно и срочно</option><option value="2" selected>Важно, не срочно</option><option value="3">Срочно, не важно</option><option value="4">Можно отложить</option></select>
-          <select class="field" id="a-dur" aria-label="Длительность"><option value="15">15 мин</option><option value="30" selected>30 мин</option><option value="45">45 мин</option><option value="60">1 ч</option><option value="90">1,5 ч</option><option value="120">2 ч</option></select>
-          <select class="field" id="a-en" aria-label="Энергия"><option value="1">Нужна энергия</option><option value="0" selected>Лёгкая</option></select>
+          <select class="field" id="a-q" aria-label="Priority"><option value="1">Urgent and important</option><option value="2" selected>Important, not urgent</option><option value="3">Urgent, not important</option><option value="4">Can wait</option></select>
+          <select class="field" id="a-dur" aria-label="Duration"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 h</option><option value="90">1.5 h</option><option value="120">2 h</option></select>
+          <select class="field" id="a-en" aria-label="Energy"><option value="1">Needs energy</option><option value="0" selected>Light</option></select>
         </div>
-        <button class="btn k" type="submit">Добавить</button>
-        <p class="hint">Можно писать прямо в строке: «45м» или «1,5ч» — длительность, «10:30» — точное время, «!» — важно и срочно.</p>
+        <button class="btn k" type="submit">Add</button>
+        <p class="hint">Type it all in one line: “45m” or “1.5h” sets the duration, “10:30” a fixed time, “!” makes it urgent and important.</p>
       </form>
 
       <div class="card">
-        <h3>Входящие <span class="mute" id="icount"></span></h3>
+        <h3>Inbox <span class="mute" id="icount"></span></h3>
         <div id="over"></div>
         <ul class="inbox" id="inbox"></ul>
       </div>
 
       <div class="card">
-        <h3>Шаблоны дня <span class="tag">Pro</span></h3>
+        <h3>Day templates <span class="tag">Pro</span></h3>
         <div class="tpls" id="tpls"></div>
       </div>
     </aside>
 
     <div>
       <div class="tbar">
-        <button class="btn y" id="auto">Распределить день</button>
-        <button class="btn" id="undo">Отменить</button>
-        <button class="btn" id="setb">Часы дня</button>
-        <button class="btn" id="copy">Скопировать план <span class="tag">Pro</span></button>
+        <button class="btn y" id="auto">Plan my day</button>
+        <button class="btn" id="undo">Undo</button>
+        <button class="btn" id="setb">Day hours</button>
+        <button class="btn" id="copy">Copy plan <span class="tag">Pro</span></button>
       </div>
       <div class="tl" id="tl"></div>
-      <p class="hint tlhint">Задачи важнее и сложнее встают в часы пиковой энергии, после длинных блоков остаются паузы. Перетащите блок, чтобы закрепить время, нажмите на него, чтобы изменить.</p>
+      <p class="hint tlhint">The most important and demanding tasks go into your peak-energy hours, with short breaks after long blocks. Drag a block to pin its time; tap it to edit.</p>
     </div>
   </div>
 </div></section>
 
 <section class="band focus" id="focus"><div class="wrap fgrid">
-  <div class="fring"><svg viewBox="0 0 240 240"><circle class="tr" cx="120" cy="120" r="108"/><circle class="pr" id="fringp" cx="120" cy="120" r="108" stroke-dasharray="678.6" stroke-dashoffset="0"/></svg><div><b id="ftime">25:00</b><span id="fstate">готов к старту</span></div></div>
+  <div class="fring"><svg viewBox="0 0 240 240"><circle class="tr" cx="120" cy="120" r="108"/><circle class="pr" id="fringp" cx="120" cy="120" r="108" stroke-dasharray="678.6" stroke-dashoffset="0"/></svg><div><b id="ftime">25:00</b><span id="fstate">ready to start</span></div></div>
   <div>
-    <h2>Режим фокуса</h2>
-    <p class="lead">Одна задача, один таймер, ничего лишнего. Каждая минута фокуса засчитывается задаче и поднимает индекс дня.</p>
-    <label for="f-task">Над чем работаем</label>
+    <h2>Focus mode</h2>
+    <p class="lead">One task, one timer, nothing else. Every focused minute counts toward the task and raises your day score.</p>
+    <label for="f-task">Working on</label>
     <select id="f-task"></select>
-    <div class="modes" id="modes"><button data-m="task" aria-pressed="true">По задаче</button><button data-m="25" aria-pressed="false">25 мин</button><button data-m="50" aria-pressed="false">50 мин</button></div>
-    <div class="fctl"><button class="btn y" id="fgo">Старт</button><button class="btn" id="fplus">+5 мин</button><button class="btn" id="fdone">Задача выполнена</button><button class="btn" id="freset">Сбросить</button></div>
-    <div class="ftot"><div><b id="ftoday">0 мин</b>в фокусе сегодня</div><div><b id="ftask">0 мин</b>на этой задаче</div></div>
+    <div class="modes" id="modes"><button data-m="task" aria-pressed="true">Task length</button><button data-m="25" aria-pressed="false">25 min</button><button data-m="50" aria-pressed="false">50 min</button></div>
+    <div class="fctl"><button class="btn y" id="fgo">Start</button><button class="btn" id="fplus">+5 min</button><button class="btn" id="fdone">Mark task done</button><button class="btn" id="freset">Reset</button></div>
+    <div class="ftot"><div><b id="ftoday">0 min</b>focused today</div><div><b id="ftask">0 min</b>on this task</div></div>
   </div>
 </div></section>
 
 <section class="band stats" id="stats"><div class="wrap">
-  <div class="shead"><div><h2 id="shead">Ваша неделя</h2><p class="sub mute" id="ssub"></p></div></div>
+  <div class="shead"><div><h2 id="shead">Your week</h2><p class="sub mute" id="ssub"></p></div></div>
   <div class="figs" id="figs"></div>
   <div class="sgrid">
-    <div class="sc"><h3>Индекс по дням</h3><p class="hint">Выполненные задачи с весом по важности плюс минуты фокуса</p><div class="bars" id="bars"></div></div>
-    <div class="sc"><h3>Когда вы успеваете больше</h3><p class="hint">Выполненные задачи по часам за 30 дней</p><div class="heat" id="heat"></div><div class="ins"><p id="heati"></p></div></div>
-    <div class="sc"><h3>Куда уходит время</h3><p class="hint">Выполненное за 7 дней по матрице приоритетов</p><div class="qrows" id="qrows"></div></div>
-    <div class="sc lockwrap" id="insc"><h3>Разбор недели <span class="tag">Pro</span></h3><p class="hint">Персональные выводы по вашим данным</p><div class="ins" id="ins"></div><div class="lockbox" id="lockbox"><p>Выводы и советы на следующую неделю открываются в Pro</p><button class="btn k" data-go="pro">Попробовать бесплатно</button></div></div>
+    <div class="sc"><h3>Score by day</h3><p class="hint">Completed tasks weighted by importance, plus focus minutes</p><div class="bars" id="bars"></div></div>
+    <div class="sc"><h3>When you get the most done</h3><p class="hint">Completed tasks by hour, last 30 days</p><div class="heat" id="heat"></div><div class="ins"><p id="heati"></p></div></div>
+    <div class="sc"><h3>Where your time goes</h3><p class="hint">Completed work over 7 days, by priority</p><div class="qrows" id="qrows"></div></div>
+    <div class="sc lockwrap" id="insc"><h3>Weekly review <span class="tag">Pro</span></h3><p class="hint">Personal findings from your own data</p><div class="ins" id="ins"></div><div class="lockbox" id="lockbox"><p>Findings and advice for next week unlock in Pro</p><button class="btn k" data-go="pro">Try it free</button></div></div>
   </div>
 </div></section>
 
 <section class="band pro" id="pro"><div class="wrap pgrid">
   <div>
-    <h2>Ритм Pro</h2>
-    <p class="lead">Чтобы не просто закрывать задачи, а видеть, как от недели к неделе растёт ваша продуктивность, и тратить на планирование меньше минуты.</p>
+    <h2>Rhythm Pro</h2>
+    <p class="lead">Don’t just tick off tasks: see your productivity grow week after week, and plan your day in under a minute.</p>
     <ul class="feat">
-      <li><span><b>Разбор недели</b>План против факта, доля важных дел, лучший день недели и конкретный совет на следующую неделю.</span></li>
-      <li><span><b>Шаблоны дня</b>«Глубокая работа», «День встреч», «Лёгкий день» — готовый план в один клик.</span></li>
-      <li><span><b>План дня одним текстом</b>Копируйте расписание в мессенджер, заметки или календарь.</span></li>
+      <li><span><b>Weekly review</b>Plan versus reality, your share of important work, your best day and one concrete tip for next week.</span></li>
+      <li><span><b>Day templates</b>“Deep work”, “Meeting day”, “Light day”: a ready plan in one click.</span></li>
+      <li><span><b>Your plan as text</b>Copy your schedule into a chat, your notes or your calendar.</span></li>
     </ul>
   </div>
   <div class="price">
-    <div class="tog" role="group" aria-label="Период оплаты"><button id="pm" aria-pressed="false">Месяц</button><button id="py" aria-pressed="true">Год, выгода 35%</button></div>
-    <div class="amt" id="amt">39 €</div>
-    <p class="per" id="per">в год — это 3,25 € в месяц</p>
-    <button class="btn y" id="trial">Попробовать 7 дней бесплатно</button>
-    <small id="trialn">Демо-версия: оплата ещё не подключена. Пробный период включается сразу и хранится в этом браузере.</small>
-    <div class="cmp"><span></span><span>Free</span><span>Pro</span><span>Планер, автораспределение, фокус</span><span>да</span><span>да</span><span>Статистика и серия дней</span><span>да</span><span>да</span><span>Разбор недели с советами</span><span>—</span><span>да</span><span>Шаблоны и копирование плана</span><span>—</span><span>да</span></div>
+    <div class="tog" role="group" aria-label="Billing period"><button id="pm" aria-pressed="false">Monthly</button><button id="py" aria-pressed="true">Yearly, save 35%</button></div>
+    <div class="amt" id="amt">€39</div>
+    <p class="per" id="per">a year, just €3.25 a month</p>
+    <button class="btn y" id="trial">Try 7 days free</button>
+    <small id="trialn">Demo: payments are not connected yet. The trial starts right away and is stored in this browser.</small>
+    <div class="cmp"><span></span><span>Free</span><span>Pro</span><span>Planner, auto-scheduling, focus</span><span>yes</span><span>yes</span><span>Stats and streaks</span><span>yes</span><span>yes</span><span>Weekly review with tips</span><span>—</span><span>yes</span><span>Templates and plan copy</span><span>—</span><span>yes</span></div>
   </div>
 </div></section>
 </main>
-<footer>Ритм хранит задачи только в этом браузере. Ничего не отправляется на сервер.</footer>
+<footer>Rhythm keeps your tasks in this browser only. Nothing is sent to a server.</footer>
 
 <dialog id="ed"><form method="dialog" id="edf">
-  <h3>Задача</h3>
+  <h3>Task</h3>
   <div class="fg">
-    <label>Название<input class="field" id="e-title" required></label>
+    <label>Name<input class="field" id="e-title" required></label>
     <div class="two">
-      <label>Приоритет<select class="field" id="e-q"><option value="1">Важно и срочно</option><option value="2">Важно, не срочно</option><option value="3">Срочно, не важно</option><option value="4">Можно отложить</option></select></label>
-      <label>Энергия<select class="field" id="e-en"><option value="1">Нужна энергия</option><option value="0">Лёгкая</option></select></label>
+      <label>Priority<select class="field" id="e-q"><option value="1">Urgent and important</option><option value="2">Important, not urgent</option><option value="3">Urgent, not important</option><option value="4">Can wait</option></select></label>
+      <label>Energy<select class="field" id="e-en"><option value="1">Needs energy</option><option value="0">Light</option></select></label>
     </div>
     <div class="two">
-      <label>Минут<input class="field" id="e-dur" type="number" min="5" max="600" step="5"></label>
-      <label>Время начала<input class="field" id="e-time" type="time" step="300"></label>
+      <label>Minutes<input class="field" id="e-dur" type="number" min="5" max="600" step="5"></label>
+      <label>Start time<input class="field" id="e-time" type="time" step="300"></label>
     </div>
-    <label>День<input class="field" id="e-date" type="date"></label>
+    <label>Day<input class="field" id="e-date" type="date"></label>
   </div>
-  <div class="dact"><div><button type="button" class="btn" id="e-del">Удалить</button><button type="button" class="btn" id="e-foc">В фокус</button></div><div><button type="button" class="btn" id="e-x">Отмена</button><button type="submit" class="btn k" id="e-ok">Сохранить</button></div></div>
+  <div class="dact"><div><button type="button" class="btn" id="e-del">Delete</button><button type="button" class="btn" id="e-foc">Focus on it</button></div><div><button type="button" class="btn" id="e-x">Cancel</button><button type="submit" class="btn k" id="e-ok">Save</button></div></div>
 </form></dialog>
 
 <dialog id="sd"><form method="dialog" id="sdf">
-  <h3>Часы дня</h3>
+  <h3>Day hours</h3>
   <div class="fg">
-    <div class="two"><label>Начало дня<input class="field" type="time" id="s-start" step="900"></label><label>Конец дня<input class="field" type="time" id="s-end" step="900"></label></div>
-    <label>Обед, на час<input class="field" type="time" id="s-lunch" step="900"></label>
-    <div class="two"><label>Пик энергии с<input class="field" type="time" id="s-pa" step="900"></label><label>до<input class="field" type="time" id="s-pb" step="900"></label></div>
-    <p class="hint">Пик энергии — часы, когда вам легче всего сосредоточиться. Туда встанут задачи, которым нужна энергия.</p>
+    <div class="two"><label>Day starts<input class="field" type="time" id="s-start" step="900"></label><label>Day ends<input class="field" type="time" id="s-end" step="900"></label></div>
+    <label>Lunch, one hour<input class="field" type="time" id="s-lunch" step="900"></label>
+    <div class="two"><label>Peak energy from<input class="field" type="time" id="s-pa" step="900"></label><label>to<input class="field" type="time" id="s-pb" step="900"></label></div>
+    <p class="hint">Peak energy is when you focus most easily. Tasks that need energy go there.</p>
   </div>
-  <div class="dact"><span></span><div><button type="button" class="btn" id="s-x">Отмена</button><button type="submit" class="btn k">Сохранить</button></div></div>
+  <div class="dact"><span></span><div><button type="button" class="btn" id="s-x">Cancel</button><button type="submit" class="btn k">Save</button></div></div>
 </form></dialog>
 
 <div id="toasts" aria-live="polite"></div><div id="fx"></div>
@@ -376,19 +376,19 @@ const today=()=>dk(new Date());
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const hm=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
 const toMin=v=>{if(!v)return null;const[h,m]=v.split(':').map(Number);return h*60+m};
-const durTxt=m=>m<60?m+' мин':(m%60?Math.floor(m/60)+' ч '+m%60+' мин':m/60+' ч');
+const durTxt=m=>m<60?m+' min':(m%60?Math.floor(m/60)+' h '+m%60+' min':m/60+' h');
 const uid=()=>Math.random().toString(36).slice(2,9);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const Q={1:{n:'Важно и срочно',xp:40,w:4},2:{n:'Важно, не срочно',xp:30,w:3},3:{n:'Срочно, не важно',xp:15,w:2},4:{n:'Можно отложить',xp:5,w:1}};
-const DAYS=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
-const DS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
-const KEY='ritm.v1', PPM=1.3;
+const Q={1:{n:'Urgent and important',xp:40,w:4},2:{n:'Important, not urgent',xp:30,w:3},3:{n:'Urgent, not important',xp:15,w:2},4:{n:'Can wait',xp:5,w:1}};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const plural=(n,a,b)=>n===1?a:b;
+const KEY='rhythm.v1', PPM=1.3;
 const TPL={
-  deep:{n:'Глубокая работа',d:'Два длинных блока на главное',t:[['Главный проект: блок 1',90,2,1],['Главный проект: блок 2',90,2,1],['Почта и сообщения',30,3,0],['Прогулка без телефона',30,4,0],['План на завтра',15,2,0]]},
-  meet:{n:'День встреч',d:'Созвоны с буферами на заметки',t:[['Подготовка к встречам',30,1,1],['Встреча с командой',60,1,0],['Встреча с клиентом',60,1,1],['Заметки и задачи после встреч',30,2,0],['Почта',30,3,0]]},
-  easy:{n:'Лёгкий день',d:'Мелкие дела и восстановление',t:[['Разобрать входящие',30,3,0],['Закрыть мелкие хвосты',45,3,0],['Почитать по профессии',45,2,0],['Спорт',60,2,0]]}
+  deep:{n:'Deep work',d:'Two long blocks on what matters',t:[['Main project: block 1',90,2,1],['Main project: block 2',90,2,1],['Email and messages',30,3,0],['Walk without the phone',30,4,0],['Plan tomorrow',15,2,0]]},
+  meet:{n:'Meeting day',d:'Calls with buffers for notes',t:[['Prepare for meetings',30,1,1],['Team meeting',60,1,0],['Client meeting',60,1,1],['Meeting notes and follow-ups',30,2,0],['Email',30,3,0]]},
+  easy:{n:'Light day',d:'Small tasks and recovery',t:[['Clear the inbox',30,3,0],['Wrap up loose ends',45,3,0],['Professional reading',45,2,0],['Workout',60,2,0]]}
 };
 let st, view=today(), hist=[], over=null, yearly=true;
 const foc={id:null,mode:'task',total:1500,left:1500,run:false,end:0,cr:0};
@@ -440,7 +440,7 @@ const lvl=x=>Math.floor(Math.sqrt(x/60))+1;
 function sample(){
   st=def();st.sample=true;
   let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-  const pool=[['Подготовить квартальный отчёт',90,1,1],['Созвон с командой',30,3,0],['Разобрать почту',30,3,0],['Макет новой страницы',120,2,1],['Разобрать аналитику продаж',60,2,1],['Оплатить счета',15,1,0],['Тренировка',60,2,0],['Ответить клиенту по договору',30,1,1],['Прочитать главу книги',30,4,0],['Спланировать неделю',30,2,1],['Купить продукты',30,4,0],['Ревью задач коллег',45,3,0],['Статья для блога',90,2,1],['Позвонить в банк',15,3,0]];
+  const pool=[['Prepare the quarterly report',90,1,1],['Team call',30,3,0],['Go through email',30,3,0],['New page mockup',120,2,1],['Review sales analytics',60,2,1],['Pay the bills',15,1,0],['Workout',60,2,0],['Reply to the client about the contract',30,1,1],['Read a book chapter',30,4,0],['Plan the week',30,2,1],['Buy groceries',30,4,0],['Review teammates’ work',45,3,0],['Blog post',90,2,1],['Call the bank',15,3,0]];
   const f=[.92,.55,.8,.62,.97,.74];
   for(let d=6;d>=1;d--){
     const k=add(today(),-d);let m=555;const n=5+Math.floor(r()*3);
@@ -452,10 +452,10 @@ function sample(){
       st.tasks.push({id:uid(),title:p[0],dur:p[1],q:p[2],en:p[3],date:k,start:s0,pin:false,done,dm:done?s0+p[1]:null,focus:done?Math.round(p[1]*(.4+r()*.6)):0});
     }
   }
-  [['Финальная версия презентации',90,1,1],['Ответить клиенту по договору',30,1,1],['Оплатить счета',15,1,0],['Макет новой страницы',60,2,1],['Созвон с командой',30,3,0],['Разобрать почту',30,3,0],['Тренировка',60,2,0],['Прочитать главу книги',30,4,0]].forEach(p=>st.tasks.push({id:uid(),title:p[0],dur:p[1],q:p[2],en:p[3],date:today(),start:null,pin:false,done:false,dm:null,focus:0}));
+  [['Final version of the presentation',90,1,1],['Reply to the client about the contract',30,1,1],['Pay the bills',15,1,0],['New page mockup',60,2,1],['Team call',30,3,0],['Go through email',30,3,0],['Workout',60,2,0],['Read a book chapter',30,4,0]].forEach(p=>st.tasks.push({id:uid(),title:p[0],dur:p[1],q:p[2],en:p[3],date:today(),start:null,pin:false,done:false,dm:null,focus:0}));
   plan(today(),false);
   ofDay(today()).filter(t=>t.start!=null).sort((a,b)=>a.start-b.start).slice(0,2).forEach(t=>{t.done=true;t.dm=t.start+t.dur;t.focus=t.dur});
-  st.tasks.push({id:uid(),title:'Записаться к стоматологу',dur:15,q:4,en:0,date:today(),start:null,pin:false,done:false,dm:null,focus:0});
+  st.tasks.push({id:uid(),title:'Book a dentist appointment',dur:15,q:4,en:0,date:today(),start:null,pin:false,done:false,dm:null,focus:0});
   return st;
 }
 
@@ -488,8 +488,8 @@ function toggle(id,el){
   if(t.done){
     t.dm=t.date===today()?nowMin():(t.start!=null?t.start+t.dur:nowMin());
     const[x,y]=center(el);burst(x,y);
-    toast('<b>+'+Q[t.q].xp+' XP</b> · '+esc(t.title),'Отменить',undo);
-    const L1=lvl(xp());if(L1>L0)setTimeout(()=>toast('Новый уровень: <b>'+L1+'</b>. Так держать.'),500);
+    toast('<b>+'+Q[t.q].xp+' XP</b> · '+esc(t.title),'Undo',undo);
+    const L1=lvl(xp());if(L1>L0)setTimeout(()=>toast('New level: <b>'+L1+'</b>. Keep it up.'),500);
     if(foc.id===id&&foc.run)pause();
   }else t.dm=null;
   commit();
@@ -501,18 +501,18 @@ function autoPlan(){
   over=left.length?{date:view,ids:left.map(t=>t.id)}:null;
   commit();
   const n=ofDay(view).filter(t=>t.start!=null&&!t.done).length;
-  toast(left.length?'Расписано: '+n+'. Не поместилось: '+left.length:'День распределён: '+n+' '+plural(n,'задача','задачи','задач')+' по приоритетам и энергии','Отменить',undo);
+  toast(left.length?'Scheduled: '+n+'. Didn’t fit: '+left.length:'Day planned: '+n+' '+plural(n,'task','tasks')+' by priority and energy','Undo',undo);
 }
 function placeOne(id){
   snap();const left=plan(view,true,[id]);
-  if(left.length){hist.pop();toast('Свободного окна на этот день нет. Освободите время или перенесите задачу.');return}
-  commit();toast('Задача в плане на '+hm(find(id).start),'Отменить',undo);
+  if(left.length){hist.pop();toast('No free slot left on this day. Free up some time or move the task.');return}
+  commit();toast('Task scheduled for '+hm(find(id).start),'Undo',undo);
 }
 function moveOver(){
   if(!over)return;snap();
   over.ids.forEach(id=>{const t=find(id);if(t){t.date=add(over.date,1);t.start=null;t.pin=false}});
   const n=over.ids.length;over=null;commit();
-  toast('Перенесено на завтра: '+n,'Отменить',undo);
+  toast('Moved to tomorrow: '+n,'Undo',undo);
 }
 
 /* render */
@@ -522,33 +522,33 @@ function render(){
 }
 function rHead(){
   const s=streak(),x=xp(),L=lvl(x),a=60*(L-1)**2,b=60*L**2;
-  $('#streak').innerHTML='<b>'+s+'</b> '+plural(s,'день','дня','дней')+' подряд';
-  $('#lvl').innerHTML='<span>Уровень '+L+' · '+x+' XP</span><i><s style="width:'+Math.round((x-a)/(b-a)*100)+'%"></s></i>';
-  $('#probtn').textContent=isPro()?'Pro · '+proDays()+' '+plural(proDays(),'день','дня','дней'):'Pro';
+  $('#streak').innerHTML='<b>'+s+'</b> '+plural(s,'day','days')+' in a row';
+  $('#lvl').innerHTML='<span>Level '+L+' · '+x+' XP</span><i><s style="width:'+Math.round((x-a)/(b-a)*100)+'%"></s></i>';
+  $('#probtn').textContent=isPro()?'Pro · '+proDays()+' '+plural(proDays(),'day','days')+' left':'Pro';
   $('#undo').disabled=!hist.length;
 }
 function rDay(){
   const d=pd(view),isT=view===today(),df=Math.round((d-pd(today()))/864e5);
-  const rel=isT?'Сегодня':df===1?'Завтра':df===-1?'Вчера':'';
-  $('#dtitle').textContent=(rel?rel+', ':'')+d.getDate()+' '+MON[d.getMonth()];
+  const rel=isT?'Today':df===1?'Tomorrow':df===-1?'Yesterday':'';
+  $('#dtitle').textContent=(rel?rel+', ':'')+MON[d.getMonth()]+' '+d.getDate();
   $('#tod').style.display=isT?'none':'';
   const ts=ofDay(view),done=ts.filter(t=>t.done),F=ts.reduce((s,t)=>s+(t.focus||0),0);
-  $('#dsub').textContent=DAYS[d.getDay()][0].toUpperCase()+DAYS[d.getDay()].slice(1)+' · '+(ts.length?done.length+' из '+ts.length+' '+plural(ts.length,'задачи','задач','задач')+' выполнено':'пока без задач');
-  $('#sampleNote').innerHTML=st.sample?'<div class="note"><span>Это пример недели: так Ритм выглядит через несколько дней использования.</span><button class="btn" id="clear">Начать с чистого листа</button></div>':'';
+  $('#dsub').textContent=DAYS[d.getDay()]+' · '+(ts.length?done.length+' of '+ts.length+' '+plural(ts.length,'task','tasks')+' done':'no tasks yet');
+  $('#sampleNote').innerHTML=st.sample?'<div class="note"><span>This is a sample week: what Rhythm looks like after a few days of use.</span><button class="btn" id="clear">Start from scratch</button></div>':'';
   const idx=dayIdx(view)??0;
   $('#idx').textContent=idx;
   $('#ringp').style.strokeDashoffset=326.7*(1-idx/100);
-  $('#idxl').textContent=!ts.length?'Индекс дня':idx<30?'Разгон':idx<60?'Вы в ритме':idx<85?'Сильный день':'Максимум';
-  $('#idxs').textContent=ts.length?'Выполнено '+done.length+' из '+ts.length+', фокус '+durTxt(F)+'. Важные задачи весят больше.':'Добавьте задачи, и индекс начнёт расти с каждой выполненной.';
+  $('#idxl').textContent=!ts.length?'Day score':idx<30?'Warming up':idx<60?'In the rhythm':idx<85?'Strong day':'Peak day';
+  $('#idxs').textContent=ts.length?done.length+' of '+ts.length+' done, '+durTxt(F)+' of focus. Important tasks count more.':'Add tasks, and the score grows with each one you finish.';
   const s=st.set,lunchIn=s.lunch>=s.start&&s.lunch<s.end?60:0,cap=s.end-s.start-lunchIn;
   const pl=ts.reduce((a,t)=>a+t.dur,0),p=cap>0?Math.round(pl/cap*100):0;
   $('#meterf').style.width=Math.min(p,100)+'%';
   $('#meter').classList.toggle('over',p>100);
-  $('#loadt').innerHTML='Запланировано '+durTxt(pl)+' из '+durTxt(cap)+' рабочего времени ('+p+'%). '+(p>100?'<b style="color:var(--ink)">Перегрузка на '+durTxt(pl-cap)+'.</b> Перенесите что-то из «Можно отложить».':p>85?'Плотно: оставьте место для непредвиденного.':p<40?'Есть время для важного, но не срочного.':'Хороший баланс.');
+  $('#loadt').innerHTML=durTxt(pl)+' planned of '+durTxt(cap)+' working time ('+p+'%). '+(p>100?'<b style="color:var(--ink)">Overloaded by '+durTxt(pl-cap)+'.</b> Move something marked “Can wait”.':p>85?'Tight: leave room for the unexpected.':p<40?'There’s room for something important but not urgent.':'Good balance.');
   const inbox=ts.filter(t=>t.start==null).sort((a,b)=>a.done-b.done||a.q-b.q);
   $('#icount').textContent=inbox.length?'· '+inbox.length:'';
-  $('#inbox').innerHTML=inbox.length?inbox.map(t=>`<li class="it${t.done?' done':''}"><button class="ck" data-ck="${t.id}" aria-label="Отметить выполненной"></button><button class="ib" data-ed="${t.id}"><span class="t">${esc(t.title)}</span><span class="m">${durTxt(t.dur)} · ${Q[t.q].n}${t.en?' · нужна энергия':''}</span></button>${t.done?'':`<button class="pl" data-pl="${t.id}">В план</button>`}</li>`).join(''):'<li class="empty">Здесь появятся задачи без времени. Нажмите «Распределить день», и Ритм найдёт им место.</li>';
-  $('#over').innerHTML=over?`<div class="over"><span>Не поместилось ${over.ids.length} ${plural(over.ids.length,'задача','задачи','задач')} на ${durTxt(over.ids.reduce((a,id)=>a+(find(id)?.dur||0),0))}. Честный план лучше перегруженного.</span><button class="btn" id="mv">Перенести на завтра</button></div>`:'';
+  $('#inbox').innerHTML=inbox.length?inbox.map(t=>`<li class="it${t.done?' done':''}"><button class="ck" data-ck="${t.id}" aria-label="Mark as done"></button><button class="ib" data-ed="${t.id}"><span class="t">${esc(t.title)}</span><span class="m">${durTxt(t.dur)} · ${Q[t.q].n}${t.en?' · needs energy':''}</span></button>${t.done?'':`<button class="pl" data-pl="${t.id}">Schedule</button>`}</li>`).join(''):'<li class="empty">Tasks without a time show up here. Press “Plan my day” and Rhythm finds them a slot.</li>';
+  $('#over').innerHTML=over?`<div class="over"><span>${over.ids.length} ${plural(over.ids.length,'task','tasks')} (${durTxt(over.ids.reduce((a,id)=>a+(find(id)?.dur||0),0))}) didn’t fit. An honest plan beats an overloaded one.</span><button class="btn" id="mv">Move to tomorrow</button></div>`:'';
   $('#tpls').innerHTML=Object.entries(TPL).map(([k,v])=>`<button data-tpl="${k}"><span>${v.n}<small>${v.d}</small></span><span class="mute">${durTxt(v.t.reduce((a,t)=>a+t[1],0))}</span></button>`).join('');
 }
 function rTL(){
@@ -556,11 +556,11 @@ function rTL(){
   const lo=Math.min(s.start,...ts.map(t=>Math.floor(t.start/60)*60)),hi=Math.max(s.end,...ts.map(t=>t.start+t.dur));
   let h='';
   for(let m=Math.ceil(lo/60)*60;m<=hi;m+=60)h+=`<div class="hr" style="top:${(m-lo)*PPM}px"><span>${hm(m)}</span></div>`;
-  h+=`<div class="peak" style="top:${(s.pa-lo)*PPM}px;height:${(s.pb-s.pa)*PPM}px"><span>пик энергии</span></div>`;
-  h+=`<div class="lunch" style="top:${(s.lunch-lo)*PPM+2}px;height:${60*PPM-4}px">Обед</div>`;
+  h+=`<div class="peak" style="top:${(s.pa-lo)*PPM}px;height:${(s.pb-s.pa)*PPM}px"><span>peak energy</span></div>`;
+  h+=`<div class="lunch" style="top:${(s.lunch-lo)*PPM+2}px;height:${60*PPM-4}px">Lunch</div>`;
   ts.forEach(t=>{
     const ht=Math.max(t.dur*PPM-3,26);
-    h+=`<div class="b q${t.q}${t.done?' done':''}${ht<46?' sm':''}" data-id="${t.id}" style="top:${(t.start-lo)*PPM+1}px;height:${ht}px" role="button" tabindex="0" aria-label="${esc(t.title)}, ${hm(t.start)}"><button class="ck" data-ck="${t.id}" aria-label="Отметить выполненной"></button><div class="t">${esc(t.title)}</div><div class="m">${hm(t.start)}–${hm(t.start+t.dur)} · ${Q[t.q].n}${t.en?' · нужна энергия':''}${t.pin?' · закреплено':''}</div></div>`;
+    h+=`<div class="b q${t.q}${t.done?' done':''}${ht<46?' sm':''}" data-id="${t.id}" style="top:${(t.start-lo)*PPM+1}px;height:${ht}px" role="button" tabindex="0" aria-label="${esc(t.title)}, ${hm(t.start)}"><button class="ck" data-ck="${t.id}" aria-label="Mark as done"></button><div class="t">${esc(t.title)}</div><div class="m">${hm(t.start)}–${hm(t.start+t.dur)} · ${Q[t.q].n}${t.en?' · needs energy':''}${t.pin?' · pinned':''}</div></div>`;
   });
   if(view===today()){const n=nowMin();if(n>=lo&&n<=hi)h+=`<div class="now" style="top:${(n-lo)*PPM}px"><span>${hm(n)}</span></div>`}
   const tl=$('#tl');tl.dataset.lo=lo;tl.style.height=(hi-lo)*PPM+'px';tl.innerHTML=h;
@@ -570,7 +570,7 @@ function rFocus(){
   if(foc.id&&!ts.some(t=>t.id===foc.id)&&!foc.run)foc.id=null;
   if(!foc.id&&ts.length){foc.id=ts[0].id;if(!foc.run)setMode(foc.mode,true)}
   const sel=$('#f-task');
-  sel.innerHTML=ts.length?ts.map(t=>`<option value="${t.id}"${t.id===foc.id?' selected':''}>${t.start!=null?hm(t.start)+' · ':''}${esc(t.title)} (${durTxt(t.dur)})</option>`).join(''):'<option value="">Все задачи дня выполнены</option>';
+  sel.innerHTML=ts.length?ts.map(t=>`<option value="${t.id}"${t.id===foc.id?' selected':''}>${t.start!=null?hm(t.start)+' · ':''}${esc(t.title)} (${durTxt(t.dur)})</option>`).join(''):'<option value="">All of the day’s tasks are done</option>';
   const ft=ofDay(today()).reduce((s,t)=>s+(t.focus||0),0);
   $('#ftoday').textContent=durTxt(ft);
   $('#ftask').textContent=durTxt(find(foc.id)?.focus||0);
@@ -582,35 +582,35 @@ function rStats(){
   const dn=wk.filter(t=>t.done),F=wk.reduce((s,t)=>s+(t.focus||0),0);
   const idxs=days.map(dayIdx),valid=idxs.filter(v=>v!=null),avg=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length):0;
   const s=streak();
-  $('#shead').textContent=valid.length?'Средний индекс недели: '+avg:'Ваша неделя';
-  $('#ssub').textContent=valid.length?'Последние 7 дней по выполненным задачам и фокусу':'Статистика появится после первых выполненных задач';
-  $('#figs').innerHTML=[[dn.length,'задач выполнено'],[(F/60).toFixed(1).replace('.',','),'часов фокуса'],[s,plural(s,'день','дня','дней')+' в серии'],[wk.length?Math.round(dn.length/wk.length*100)+'%':'—','плана выполнено']].map(([b,l])=>`<div><b>${b}</b>${l}</div>`).join('');
+  $('#shead').textContent=valid.length?'Average score this week: '+avg:'Your week';
+  $('#ssub').textContent=valid.length?'The last 7 days of completed tasks and focus':'Stats appear after your first completed tasks';
+  $('#figs').innerHTML=[[dn.length,'tasks done'],[(F/60).toFixed(1),'hours of focus'],[s,plural(s,'day','days')+' streak'],[wk.length?Math.round(dn.length/wk.length*100)+'%':'—','of plan done']].map(([b,l])=>`<div><b>${b}</b>${l}</div>`).join('');
   $('#bars').innerHTML=days.map((k,i)=>`<div class="bar${k===T?' on':''}"><b>${idxs[i]??'—'}</b><div><i style="height:${idxs[i]||0}%"></i></div><span>${DS[pd(k).getDay()]}</span></div>`).join('');
   const d30=add(T,-29),hc=Array(24).fill(0);
   st.tasks.forEach(t=>{if(t.done&&t.dm!=null&&t.date>=d30)hc[Math.floor(t.dm/60)%24]++});
   const H=[...Array(16)].map((_,i)=>i+7),mx=Math.max(1,...H.map(h=>hc[h]));
   $('#heat').innerHTML=H.map(h=>`<i title="${h}:00 — ${hc[h]}" style="background:color-mix(in srgb,var(--ink) ${Math.round(hc[h]/mx*100)}%,var(--bg))"></i>`).join('')+H.map(h=>`<span>${h%3===1?h:''}</span>`).join('');
   let bh=-1,bv=0;for(let h=7;h<22;h++){const v=hc[h]+hc[h+1];if(v>bv){bv=v;bh=h}}
-  $('#heati').textContent=bv?'Ваше продуктивное окно — с '+bh+':00 до '+(bh+2)+':00. Ставьте туда задачи, которым нужна энергия, и отметьте эти часы как пик в настройках дня.':'Выполняйте задачи, и здесь появится ваше лучшее время дня.';
+  $('#heati').textContent=bv?'Your most productive window is '+bh+':00 to '+(bh+2)+':00. Put tasks that need energy there, and set these hours as your peak in Day hours.':'Complete tasks, and your best time of day will show up here.';
   const qm={1:0,2:0,3:0,4:0};dn.forEach(t=>qm[t.q]+=t.dur);const qt=Object.values(qm).reduce((a,b)=>a+b,0)||1;
-  $('#qrows').innerHTML=[1,2,3,4].map(q=>`<div class="qr"><span>${Q[q].n}</span><div><s class="q${q}" style="width:${Math.round(qm[q]/qt*100)}%"></s></div><b>${Math.round(qm[q]/qt*100)}%</b></div>`).join('')+`<p class="hint">Цель — от 40% на «Важно, не срочно»: это рост, а не тушение пожаров.</p>`;
+  $('#qrows').innerHTML=[1,2,3,4].map(q=>`<div class="qr"><span>${Q[q].n}</span><div><s class="q${q}" style="width:${Math.round(qm[q]/qt*100)}%"></s></div><b>${Math.round(qm[q]/qt*100)}%</b></div>`).join('')+`<p class="hint">Aim for 40% or more on “Important, not urgent”: that’s growth, not firefighting.</p>`;
   const plM=wk.reduce((a,t)=>a+t.dur,0),dnM=dn.reduce((a,t)=>a+t.dur,0),nd=new Set(wk.map(t=>t.date)).size||1;
   const ratio=plM?dnM/plM:0,q2=Math.round(qm[2]/qt*100);
   let best=null;days.forEach((k,i)=>{if(idxs[i]!=null&&(!best||idxs[i]>best[1]))best=[k,idxs[i]]});
   const ins=[];
-  if(plM)ins.push(ratio<.8?'Вы планируете в среднем '+durTxt(Math.round(plM/nd))+' в день, а выполняете '+durTxt(Math.round(dnM/nd))+'. Закладывайте на '+Math.round((1-ratio)*100)+'% меньше — индекс дня вырастет, а чувство «не успел» уйдёт.':'План и факт совпадают на '+Math.round(ratio*100)+'%. Отличная калибровка: можно добавить одно важное дело в день.');
-  if(dn.length)ins.push(q2<40?'На «Важно, не срочно» уходит '+q2+'% выполненного времени. Поставьте один такой блок в начало пика энергии хотя бы три дня на следующей неделе.':'На «Важно, не срочно» уходит '+q2+'% времени — вы работаете на рост, а не только на срочное.');
-  if(best)ins.push('Лучший день недели — '+DAYS[pd(best[0]).getDay()]+', индекс '+best[1]+'. Посмотрите, что в нём было иначе, и повторите это.');
-  $('#ins').innerHTML=(ins.length?ins:['Разбор появится, когда наберётся хотя бы несколько выполненных задач.']).map(t=>'<p>'+esc(t)+'</p>').join('');
+  if(plM)ins.push(ratio<.8?'You plan '+durTxt(Math.round(plM/nd))+' a day on average but complete '+durTxt(Math.round(dnM/nd))+'. Plan '+Math.round((1-ratio)*100)+'% less: your score will rise and the “I didn’t get to it” feeling will fade.':'Your plan and your results match by '+Math.round(ratio*100)+'%. Great calibration: you can add one important task a day.');
+  if(dn.length)ins.push(q2<40?'Only '+q2+'% of your completed time goes to “Important, not urgent”. Put one such block at the start of your peak hours on at least three days next week.':q2+'% of your time goes to “Important, not urgent”: you work on growth, not just on what’s urgent.');
+  if(best)ins.push('Your best day was '+DAYS[pd(best[0]).getDay()]+', with a score of '+best[1]+'. Look at what was different about it and repeat it.');
+  $('#ins').innerHTML=(ins.length?ins:['Your review appears once you have a few completed tasks.']).map(t=>'<p>'+esc(t)+'</p>').join('');
   $('#insc').classList.toggle('locked',!isPro());
   $('#lockbox').style.display=isPro()?'none':'';
 }
 function rPro(){
   $('#pm').setAttribute('aria-pressed',!yearly);$('#py').setAttribute('aria-pressed',yearly);
-  $('#amt').textContent=yearly?'39 €':'4,99 €';
-  $('#per').textContent=yearly?'в год — это 3,25 € в месяц':'в месяц, отмена в любой момент';
+  $('#amt').textContent=yearly?'€39':'€4.99';
+  $('#per').textContent=yearly?'a year, just €3.25 a month':'a month, cancel anytime';
   const p=isPro();
-  $('#trial').textContent=p?'Pro активен: осталось '+proDays()+' '+plural(proDays(),'день','дня','дней'):st.pro?'Пробный период закончился':'Попробовать 7 дней бесплатно';
+  $('#trial').textContent=p?'Pro is on: '+proDays()+' '+plural(proDays(),'day','days')+' left':st.pro?'Your trial has ended':'Try 7 days free';
   $('#trial').disabled=!!st.pro;
 }
 
@@ -628,13 +628,13 @@ function tick(){
     foc.left=Math.max(0,Math.ceil((foc.end-Date.now())/1000));
     const el=Math.floor((foc.total-foc.left)/60);
     if(el>foc.cr){const t=find(foc.id);if(t){t.focus=(t.focus||0)+(el-foc.cr);save();foc.cr=el;rHead();rDay();rStats();$('#ftask').textContent=durTxt(t.focus);$('#ftoday').textContent=durTxt(ofDay(today()).reduce((s,x)=>s+(x.focus||0),0))}else foc.cr=el}
-    if(!foc.left){foc.run=false;const t=find(foc.id);burst(...center($('#ftime')));toast('Сессия завершена: <b>'+Math.round(foc.total/60)+' мин</b> фокуса'+(t?' на «'+esc(t.title)+'»':''),t&&!t.done?'Отметить выполненной':null,()=>toggle(t.id,$('#ftime')))}
+    if(!foc.left){foc.run=false;const t=find(foc.id);burst(...center($('#ftime')));toast('Session complete: <b>'+Math.round(foc.total/60)+' min</b> of focus'+(t?' on “'+esc(t.title)+'”':''),t&&!t.done?'Mark done':null,()=>toggle(t.id,$('#ftime')))}
   }
   $('#ftime').textContent=pad(Math.floor(foc.left/60))+':'+pad(foc.left%60);
   $('#fringp').style.strokeDashoffset=678.6*(1-foc.left/foc.total);
-  $('#fstate').textContent=foc.run?'идёт фокус':foc.left<foc.total?(foc.left?'на паузе':'готово'):'готов к старту';
-  $('#fgo').textContent=foc.run?'Пауза':foc.left<foc.total&&foc.left?'Продолжить':'Старт';
-  document.title=foc.run?$('#ftime').textContent+' · Ритм':'Ритм — планер дня';
+  $('#fstate').textContent=foc.run?'focusing':foc.left<foc.total?(foc.left?'paused':'done'):'ready to start';
+  $('#fgo').textContent=foc.run?'Pause':foc.left<foc.total&&foc.left?'Resume':'Start';
+  document.title=foc.run?$('#ftime').textContent+' · Rhythm':'Rhythm day planner';
 }
 
 /* edit dialog */
@@ -656,7 +656,7 @@ $('#edf').addEventListener('submit',e=>{
   $('#ed').close();commit();
 });
 $('#e-x').onclick=()=>$('#ed').close();
-$('#e-del').onclick=()=>{snap();const t=find(edId);st.tasks=st.tasks.filter(x=>x.id!==edId);$('#ed').close();commit();toast('Удалено: '+esc(t?.title||''),'Отменить',undo)};
+$('#e-del').onclick=()=>{snap();const t=find(edId);st.tasks=st.tasks.filter(x=>x.id!==edId);$('#ed').close();commit();toast('Deleted: '+esc(t?.title||''),'Undo',undo)};
 $('#e-foc').onclick=()=>{foc.id=edId;setMode('task');$('#ed').close();render();$('#focus').scrollIntoView({behavior:RM?'auto':'smooth'})};
 
 /* settings dialog */
@@ -665,8 +665,8 @@ $('#s-x').onclick=()=>$('#sd').close();
 $('#sdf').addEventListener('submit',e=>{
   e.preventDefault();
   const v={start:toMin($('#s-start').value),end:toMin($('#s-end').value),lunch:toMin($('#s-lunch').value),pa:toMin($('#s-pa').value),pb:toMin($('#s-pb').value)};
-  if(Object.values(v).some(x=>x==null)||v.end<=v.start||v.pb<=v.pa){toast('Проверьте время: конец должен быть позже начала');return}
-  snap();st.set=v;$('#sd').close();commit();toast('Часы дня обновлены. Нажмите «Распределить день», чтобы пересобрать план.');
+  if(Object.values(v).some(x=>x==null)||v.end<=v.start||v.pb<=v.pa){toast('Check the times: the end must be later than the start');return}
+  snap();st.set=v;$('#sd').close();commit();toast('Day hours updated. Press “Plan my day” to rebuild the plan.');
 });
 
 /* quick add */
@@ -675,8 +675,8 @@ function parse(s){
   s=' '+s+' ';
   s=s.replace(/\s!(?=\s)/g,()=>{q=1;return ' '});
   s=s.replace(/\s(\d{1,2})[:.](\d{2})(?=\s)/,(m,h,mi)=>{if(+h<24&&+mi<60)start=+h*60+ +mi;return ' '});
-  s=s.replace(/\s(\d+(?:[.,]\d+)?)\s?(ч|час|часа|часов|h)(?=\s)/i,(m,n)=>{dur=Math.round(parseFloat(n.replace(',','.'))*60);return ' '});
-  s=s.replace(/\s(\d+)\s?(м|мин|минут|m|min)(?=\s)/i,(m,n)=>{dur=+n;return ' '});
+  s=s.replace(/\s(\d+(?:[.,]\d+)?)\s?(h|hr|hrs|hours?|ч|час|часа|часов)(?=\s)/i,(m,n)=>{dur=Math.round(parseFloat(n.replace(',','.'))*60);return ' '});
+  s=s.replace(/\s(\d+)\s?(m|min|mins|minutes?|м|мин|минут)(?=\s)/i,(m,n)=>{dur=+n;return ' '});
   return{title:s.replace(/\s+/g,' ').trim(),q,dur,start};
 }
 $('#add').addEventListener('submit',e=>{
@@ -684,7 +684,7 @@ $('#add').addEventListener('submit',e=>{
   const p=parse(raw);snap();
   const t={id:uid(),title:p.title||raw,dur:Math.max(5,Math.min(600,p.dur||+$('#a-dur').value)),q:p.q||+$('#a-q').value,en:+$('#a-en').value,date:view,start:p.start,pin:p.start!=null,done:false,dm:null,focus:0};
   st.tasks.push(t);$('#a-title').value='';commit();
-  toast(t.start!=null?'Задача закреплена на '+hm(t.start):'Задача во входящих','В план',()=>placeOne(t.id));
+  toast(t.start!=null?'Task pinned at '+hm(t.start):'Task added to the inbox','Schedule',()=>placeOne(t.id));
 });
 
 /* delegated clicks */
@@ -695,12 +695,12 @@ document.addEventListener('click',e=>{
   else if(g.dataset.pl)placeOne(g.dataset.pl);
   else if(g.dataset.go)goPro();
   else if(g.dataset.tpl){
-    if(!isPro()){toast('Шаблоны дня — в Ритм Pro. 7 дней бесплатно.','Подробнее',goPro);return}
+    if(!isPro()){toast('Day templates are part of Rhythm Pro. 7 days free.','Learn more',goPro);return}
     snap();TPL[g.dataset.tpl].t.forEach(p=>st.tasks.push({id:uid(),title:p[0],dur:p[1],q:p[2],en:p[3],date:view,start:null,pin:false,done:false,dm:null,focus:0}));
     const left=plan(view,true);over=left.length?{date:view,ids:left.map(t=>t.id)}:null;commit();
-    toast('Шаблон «'+TPL[g.dataset.tpl].n+'» добавлен и распределён','Отменить',undo);
+    toast('“'+TPL[g.dataset.tpl].n+'” template added and scheduled','Undo',undo);
   }
-  else if(g.id==='clear'){snap();const set=st.set,pro=st.pro;st=def();st.set=set;st.pro=pro;over=null;commit();toast('Чистый лист. Добавьте первую задачу.','Вернуть пример',undo);$('#a-title').focus()}
+  else if(g.id==='clear'){snap();const set=st.set,pro=st.pro;st=def();st.set=set;st.pro=pro;over=null;commit();toast('A clean slate. Add your first task.','Bring back the sample',undo);$('#a-title').focus()}
   else if(g.id==='mv')moveOver();
 });
 
@@ -725,7 +725,7 @@ const endDrag=()=>{
   if(!d.moved){openEdit(d.id);return}
   const t=find(d.id);if(!t||d.m==null||d.m===t.start){rTL();return}
   snap();t.start=Math.max(0,Math.min(1440-t.dur,d.m));t.pin=true;commit();
-  toast('Закреплено на '+hm(t.start),'Отменить',undo);
+  toast('Pinned at '+hm(t.start),'Undo',undo);
 };
 $('#tl').addEventListener('pointerup',endDrag);
 $('#tl').addEventListener('pointercancel',()=>{drag=null;rTL()});
@@ -740,22 +740,22 @@ $('#auto').onclick=autoPlan;
 $('#undo').onclick=undo;
 $('#probtn').onclick=goPro;
 $('#copy').onclick=async()=>{
-  if(!isPro()){toast('Копирование плана — в Ритм Pro.','Подробнее',goPro);return}
+  if(!isPro()){toast('Copying the plan is part of Rhythm Pro.','Learn more',goPro);return}
   const d=pd(view),ts=ofDay(view).filter(t=>t.start!=null).sort((a,b)=>a.start-b.start);
-  const txt='План на '+d.getDate()+' '+MON[d.getMonth()]+'\n'+ts.map(t=>hm(t.start)+'–'+hm(t.start+t.dur)+'  '+(t.done?'[готово] ':'')+t.title).join('\n');
-  try{await navigator.clipboard.writeText(txt);toast('План дня скопирован')}catch(err){toast('Браузер не дал доступ к буферу обмена')}
+  const txt='Plan for '+MON[d.getMonth()]+' '+d.getDate()+'\n'+ts.map(t=>hm(t.start)+'–'+hm(t.start+t.dur)+'  '+(t.done?'[done] ':'')+t.title).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Day plan copied')}catch(err){toast('The browser blocked clipboard access')}
 };
 $('#pm').onclick=()=>{yearly=false;rPro()};
 $('#py').onclick=()=>{yearly=true;rPro()};
-$('#trial').onclick=e=>{if(st.pro)return;snap();st.pro={start:Date.now()};commit();burst(...center(e.currentTarget));toast('<b>Pro включён</b> на 7 дней. Разбор недели и шаблоны открыты.')};
+$('#trial').onclick=e=>{if(st.pro)return;snap();st.pro={start:Date.now()};commit();burst(...center(e.currentTarget));toast('<b>Pro is on</b> for 7 days. Weekly review and templates are unlocked.')};
 $('#f-task').onchange=e=>{if(foc.run)pause();foc.id=e.target.value||null;setMode(foc.mode);rFocus()};
 $('#modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
 $('#fgo').onclick=()=>{if(foc.run)pause();else{if(!foc.left)setMode(foc.mode,true);foc.end=Date.now()+foc.left*1000;foc.run=true;tick()}};
 $('#fplus').onclick=()=>{foc.total+=300;foc.left+=300;if(foc.run)foc.end+=300000;tick()};
 $('#freset').onclick=()=>setMode(foc.mode);
-$('#fdone').onclick=()=>{const t=find(foc.id);if(!t){toast('Выберите задачу');return}if(foc.run)pause();toggle(t.id,$('#ftime'));foc.id=null;rFocus()};
+$('#fdone').onclick=()=>{const t=find(foc.id);if(!t){toast('Choose a task');return}if(foc.run)pause();toggle(t.id,$('#ftime'));foc.id=null;rFocus()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
-addEventListener('claude:export',e=>e.detail.setRows('#inbox',ofDay(view).sort((a,b)=>(a.start??9999)-(b.start??9999)).map(t=>({'Задача':t.title,'Время':t.start!=null?hm(t.start)+'–'+hm(t.start+t.dur):'без времени','Приоритет':Q[t.q].n,'Длительность':durTxt(t.dur),'Выполнено':t.done?'да':'нет'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#inbox',ofDay(view).sort((a,b)=>(a.start??9999)-(b.start??9999)).map(t=>({'Task':t.title,'Time':t.start!=null?hm(t.start)+'–'+hm(t.start+t.dur):'no time','Priority':Q[t.q].n,'Duration':durTxt(t.dur),'Done':t.done?'yes':'no'}))));
 
 function start(d){
   st=(d&&d.st)||load()||sample();
