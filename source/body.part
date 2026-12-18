@@ -116,7 +116,7 @@
 <section class="view band" id="v-astro"><div class="wrap">
  <div class="hrow"><h1 data-t="astroH"></h1><div class="seg" id="astroMode" hidden><button type="button" data-mode="client" data-t="modeClient"></button><button type="button" data-mode="panel" data-t="modePanel"></button></div></div>
  <p class="lead mute" style="margin:12px 0 26px" id="astroLead"></p>
- <div id="astroClient"><div id="astroBox"><div class="gc">
+ <div id="astroClient"><div id="aiaBox" style="margin-bottom:28px"><div class="gc"></div></div><div id="astroBox"><div class="gc">
   <div class="svhead"><h2 data-t="svcH"></h2><div class="seg svcats" id="svCats"></div></div>
   <div class="svgrid" id="svGrid"></div>
   <div class="astro2" style="margin-top:28px">

@@ -24,7 +24,7 @@ html = html.replace("<head>\n", "<head>\n" + head_extra, 1)
 shim = """<script src="config.js"></script>
 <script>window.SD_STANDALONE=1;
 window.SD_SWE_URL=new URL("vendor/swisseph/swisseph-browser.js",location.href).href;
-window.claude={use:async function(cap){if(cap!=="downloads")return null;return{save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download=o.filename||"download";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}}};
+window.claude={use:async function(cap){if(cap==="sample"){if(!window.SD_AI_URL)return null;return{json:async function(prompt){var r;try{r=await fetch(window.SD_AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt})})}catch(e){throw{code:"network"}}var j={};try{j=await r.json()}catch(e){}if(r.status===429)throw{code:"rate_limited"};if(!r.ok||j.error)throw{code:j.error||"error"};return j.data}}}if(cap!=="downloads")return null;return{save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data]);var u=URL.createObjectURL(b);var a=document.createElement("a");a.href=u;a.download=o.filename||"download";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}}}};
 if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
 """
@@ -75,5 +75,7 @@ shutil.copy(os.path.join(SRC, "brand", "skyline-diary-logo.svg"), os.path.join(O
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
 cfg = os.path.join(OUT, "config.js")
 if not os.path.exists(cfg):
-    open(cfg, "w").write('// Waitlist: paste your Formspree form URL between the quotes, e.g. "https://formspree.io/f/abcdwxyz"\nwindow.SD_WAITLIST = "";\n')
+    open(cfg, "w").write('// Waitlist: paste your Formspree form URL between the quotes, e.g. "https://formspree.io/f/abcdwxyz"\nwindow.SD_WAITLIST = "";\n// AI: the address of your Cloudflare Worker, e.g. "https://skyline-ai.yourname.workers.dev/ai"\nwindow.SD_AI_URL = "";\n')
+if "SD_AI_URL" not in open(cfg).read():
+    open(cfg, "a").write('// AI: the address of your Cloudflare Worker, e.g. "https://skyline-ai.yourname.workers.dev/ai"\nwindow.SD_AI_URL = "";\n')
 print("site built:", OUT)

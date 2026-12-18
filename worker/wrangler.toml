@@ -1,0 +1,14 @@
+name = "skyline-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# The site addresses allowed to use the AI, comma-separated. Add your own domain here when you connect one.
+ALLOWED_ORIGINS = "https://madinakushuyeva.github.io"
+
+# At most 20 AI requests per minute from one visitor (IP address).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }

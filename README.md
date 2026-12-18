@@ -26,6 +26,11 @@ Accounts and cloud sync, payments, AI features (diary match, translation into ot
 
 City data: GeoNames, CC BY 4.0. Forecasts follow astrological tradition and are for entertainment.
 
+## AI features
+
+The AI astrologer, the diary match and translation into any language need the Worker in `worker/`.
+Set-up steps are in `worker/README.md`; then put its address into `window.SD_AI_URL` in `config.js`.
+
 ## License
 
 Skyline Diary is free software under the GNU Affero General Public License v3.0 (see `LICENSE`).
