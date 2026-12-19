@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#9a7dff">
-<title>Rhythm day planner</title>
+<title>Rhythm · planner for new creators</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Rhythm, a phone-style day planner in soft blue-violet glass with a serif accent. The day is a dial: tasks are coloured arcs around the clock with a needle at now. Bento tiles show a day forecast, the main win, focus, water and the monthly content mix. A postpone detector catches stuck tasks, Rhythm learns your real pace by kind of work, a burnout button lightens the day, an idea bank turns ideas into posts, scripts live inside tasks, a batch day groups filming and editing. A week garden and a year garden with unlockable flowers, a spoken morning brief, a monthly Wrapped story, rituals, challenges, voice input and an AI coach.">
+<meta name="claude:search" content="Rhythm, a planner for new content creators who want to post consistently without burning out. Creator onboarding (niche, platforms, level, weekly time) builds the first week of posts and seeds a niche idea bank; a 30 days of content challenge card on Today shows progress dots, the next post and a daily beginner tip; a Need ideas button generates niche ideas. A phone-style day planner in soft blue-violet glass with a serif accent. The day is a dial: tasks are coloured arcs around the clock with a needle at now. Bento tiles show a day forecast, the main win, focus, water and the monthly content mix. A postpone detector catches stuck tasks, Rhythm learns your real pace by kind of work, a burnout button lightens the day, an idea bank turns ideas into posts, scripts live inside tasks, a batch day groups filming and editing. A week garden and a year garden with unlockable flowers, a spoken morning brief, a monthly Wrapped story, rituals, challenges, voice input and an AI coach.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -357,6 +357,28 @@ dialog.wr{padding:0;width:min(420px,calc(100vw - 16px));height:min(760px,calc(10
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 
 /* ritual + offer */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips .fch[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.obw{display:grid;gap:8px;margin-top:14px}
+.obw>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid var(--edge)}
+.obw b{font-weight:600;font-size:14px;line-height:1.3}.obw small{color:var(--mute);font-size:12px}
+.c30{background:linear-gradient(135deg,#1f1b4d,#3b2f9a 60%,#7a5cf0);color:#fff;border:0;position:relative;overflow:hidden;display:grid;gap:14px}
+.c30::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,159,210,.45),transparent 65%);pointer-events:none}
+.c30 .ey{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.c30 h3{font-size:22px;margin-top:4px}.c30 h3 b{font-size:34px;font-family:var(--serif,inherit);font-style:italic;margin-right:4px}
+.c30 .mute,.c30 .hint{color:rgba(255,255,255,.75)}
+.c30d{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+.c30d i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.14)}
+.c30d i.cm{background:rgba(255,255,255,.3)}
+.c30d i.cy{background:linear-gradient(135deg,#ffe3f2,#ff9fd2);box-shadow:0 0 10px rgba(255,159,210,.6)}
+.c30d i.ct{box-shadow:0 0 0 2px #fff inset;animation:c30p 2s ease-in-out infinite}
+@keyframes c30p{50%{box-shadow:0 0 0 2px #fff inset,0 0 0 5px rgba(255,255,255,.18)}}
+.c30n{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1)}
+.c30n p{margin:0;font-size:14px}.c30n small{display:block;opacity:.7;font-size:12px}
+.c30t{border-left:2px solid #ff9fd2;padding:2px 0 2px 12px}.c30t small{opacity:.7;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.c30t p{margin:4px 0 0;font-size:14px;line-height:1.45}
+.c30 .pill{position:relative;z-index:1}
+.c30 .pill.w{background:#fff;color:#2a2560}
+textarea.field{font:inherit}
 .rit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 .ri{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#ffb3dc,#c4a2ff);box-shadow:0 8px 20px rgba(255,159,210,.3)}
 .ri.pm{background:linear-gradient(140deg,#4c3fb0,#6d5ce7 55%,#c4a2ff)}
@@ -580,6 +602,7 @@ textarea.field{min-height:110px;padding:12px 14px;resize:vertical;line-height:1.
     </div>
     <div class="acts tools"><button class="pill" id="undo">Undo</button><button class="pill" id="setb">Day hours</button><button class="pill" id="ics" hidden>To calendar</button><button class="pill" id="copy">Copy <span class="tag">Pro</span></button><button class="pill" id="burn">I’m running on empty</button></div>
     <div id="nextc"></div>
+    <div id="c30"></div>
     <div id="sampleNote"></div>
     <div id="ritual"></div>
     <div id="offer"></div>
@@ -607,7 +630,7 @@ textarea.field{min-height:110px;padding:12px 14px;resize:vertical;line-height:1.
     <div class="qp" id="qp"></div>
     <form class="composer" id="cform" autocomplete="off"><input class="field" id="c-in" placeholder="Ask your coach…" aria-label="Message to the coach"><span style="display:flex;gap:6px"><button class="pill mic" type="button" id="c-mic" hidden aria-label="Speak to the coach"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="pill g" type="submit" id="c-send">Send</button></span></form>
     <small class="note" id="cnote"></small></div>
-    <div class="cpan stack" data-cpan="ideas" hidden><div class="card stack ideac" id="ideac"><div class="dh" style="align-items:center"><div><h2>Idea <em class="serif">bank</em></h2><p class="hint" style="margin-top:4px">Drop ideas any time, by voice or text. They feed your content plan.</p></div><button class="pill" id="isort" hidden>Sort with the coach</button></div><form class="iform" id="iform" autocomplete="off"><input class="field" id="i-in" placeholder="e.g. Why I quit my 9-to-5" aria-label="New idea"><span style="display:flex;gap:6px"><button class="pill mic" type="button" id="i-mic" hidden aria-label="Dictate an idea"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="pill w" type="submit">Add</button></span></form><div class="chips" id="ifil"></div><div class="stack" id="ideas" style="gap:8px"></div></div></div>
+    <div class="cpan stack" data-cpan="ideas" hidden><div class="card stack ideac" id="ideac"><div class="dh" style="align-items:center"><div><h2>Idea <em class="serif">bank</em></h2><p class="hint" style="margin-top:4px">Drop ideas any time, by voice or text. They feed your content plan.</p></div><span class="acts" style="grid-column:auto"><button class="pill g" id="igen">Need ideas?</button><button class="pill" id="isort" hidden>Sort with the coach</button></span></div><form class="iform" id="iform" autocomplete="off"><input class="field" id="i-in" placeholder="e.g. Why I quit my 9-to-5" aria-label="New idea"><span style="display:flex;gap:6px"><button class="pill mic" type="button" id="i-mic" hidden aria-label="Dictate an idea"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="pill w" type="submit">Add</button></span></form><div class="chips" id="ifil"></div><div class="stack" id="ideas" style="gap:8px"></div></div></div>
     <div class="cpan stack" data-cpan="build" hidden><div><h3 style="margin:4px 4px 10px">Plan builders</h3><div class="builders" id="builders"></div></div></div>
   </section>
 
@@ -664,7 +687,7 @@ textarea.field{min-height:110px;padding:12px 14px;resize:vertical;line-height:1.
       <div class="dh"><h2>Rhythm Pro</h2><div class="tog" role="group" aria-label="Billing period"><button id="pm" aria-pressed="false">Monthly</button><button id="py" aria-pressed="true">Yearly −35%</button></div></div>
       <div><div class="amt" id="amt">€39</div><p class="mute" id="per" style="margin-top:6px">a year, just €3.25 a month</p></div>
       <ul class="feat">
-        <li><span><b>Unlimited coach.</b> Ask as often as you like; the free plan has 5 messages a day.</span></li>
+        <li><span><b>Unlimited coach.</b> Hooks, scripts, captions and plans as often as you like; the free plan has 5 messages a day.</span></li>
         <li><span><b>Weekly review.</b> Plan versus reality, your share of important work, your best day and one concrete tip.</span></li>
         <li><span><b>Day templates.</b> Deep work, meeting day, light day: a full plan in one tap.</span></li>
         <li><span><b>Your plan as text.</b> Copy the schedule into a chat, notes or calendar.</span></li>
@@ -778,9 +801,9 @@ const IC={
 const ic=(k,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24">'+IC[k]+'</svg>';
 const icFor=t=>/move|gym|run|work ?out|sport|walk|step|body/i.test(t)?'move':/read|book|learn|study/i.test(t)?'read':/write|post|blog|content|create|draw|reel|video/i.test(t)?'create':/sleep|medit|mind|calm|rest/i.test(t)?'mind':'joy';
 const TPL={
-  deep:{n:'Deep work',d:'Two long blocks on what matters',t:[['Main project: block 1',90,2,1],['Main project: block 2',90,2,1],['Email and messages',30,3,0],['Walk without the phone',30,4,0],['Plan tomorrow',15,2,0]]},
-  meet:{n:'Meeting day',d:'Calls with buffers for notes',t:[['Prepare for meetings',30,1,1],['Team meeting',60,1,0],['Client meeting',60,1,1],['Meeting notes and follow-ups',30,2,0],['Email',30,3,0]]},
-  easy:{n:'Light day',d:'Small tasks and recovery',t:[['Clear the inbox',30,3,0],['Wrap up loose ends',45,3,0],['Professional reading',45,2,0],['Workout',60,2,0]]}
+  deep:{n:'Creating day',d:'Film and edit in two long blocks',t:[['Film 3 videos in one sitting',90,2,1],['Edit the videos',90,2,1],['Reply to comments and DMs',30,3,0],['Walk without the phone',30,4,0],['Plan tomorrow',15,2,0]]},
+  meet:{n:'Grow day',d:'Engage, collab and learn from stats',t:[['Engage: comment on 10 posts in my niche',30,2,0],['Pitch a collab to a creator',30,1,1],['Check stats: what worked this week',30,2,1],['Write captions for the week',45,2,1],['Email and brand messages',30,3,0]]},
+  easy:{n:'Light day',d:'Small tasks and recovery',t:[['Save 5 posts I like for ideas',20,3,0],['Reply to comments',20,3,0],['Tidy the camera roll',30,4,0],['Workout',60,2,0]]}
 };
 const MEDALS=[
   ['early','Early bird','A task done before 9:00','sun'],
@@ -793,6 +816,7 @@ const MEDALS=[
   ['champ','Challenger','A challenge finished','trophy']
 ];
 const CHAL=[
+  ['c30','30 days of content','Publish on 12 of the next 30 days. Small and steady beats perfect.',12,k=>ofDay(k).some(t=>t.done&&isPub(t)),30],
   ['nopro','30 days without procrastination','Finish your main win, or score 60 or more, every day',30,k=>{const d=st.days[k],w=d&&d.win&&find(d.win);return !!(w&&w.done)||(dayIdx(k)??0)>=60}],
   ['ritual','Morning ritual habit','Do the morning ritual on 21 days',21,k=>!!(st.days[k]&&st.days[k].am)],
   ['deep','Deep focus season','60 minutes of focus on 10 days',10,k=>ofDay(k).reduce((s,t)=>s+(t.focus||0),0)>=60],
@@ -801,18 +825,35 @@ const CHAL=[
 ];
 const ENERGY=[[1,'Low battery','Lighter plan, about 70% of your hours'],[2,'Steady','A normal day'],[3,'Charged','Room for one more important task']];
 const MOOD=['Rough','Meh','Okay','Good','Great'];
-const ONB_GOALS=[['Move my body',3,'workouts'],['Read',5,'sessions'],['Create content',3,'posts'],['Learn a skill',3,'sessions'],['Sleep by 23:00',5,'nights'],['Deep work',4,'blocks']];
+const ONB_NICHE=['fitness','beauty','food','travel','fashion','business','personal finance','parenting','education','tech','lifestyle','productivity'];
+const ONB_LVL=[['Just starting','0 to 5 posts so far'],['Posting sometimes','No routine yet'],['Posting regularly','Want to grow without burning out']];
+const ONB_TIME=[['1–2 hours','2 posts a week',2],['3–5 hours','3 posts a week',3],['6+ hours','5 posts a week',5]];
 const ONB_PEAK=[['Early morning','7:00–10:00',420,600],['Morning','9:00–12:00',540,720],['Afternoon','13:00–16:00',780,960],['Evening','18:00–21:00',1080,1260]];
+const IDEAT=[
+  ['use','{n} for total beginners: where to start'],['pers','Why I started posting about {n}'],['bts','How I make one {n} post, start to finish'],
+  ['use','3 mistakes I made when I started with {n}'],['pers','Day 1 vs day 30 of sharing my {n} journey'],['use','One {n} tip I wish I knew a year ago'],
+  ['bts','A day in my life around {n}'],['sell','My free {n} checklist: comment “list” to get it'],['use','Myth vs fact: {n} edition'],
+  ['pers','The hardest part of {n} for me, honestly'],['use','The {n} tools I actually use, and what they cost'],['bts','My setup: one phone, a window and a corner of the room'],
+  ['use','Answering a question from my comments about {n}'],['sell','Would you want a {n} guide from me? Quick poll'],['use','My {n} routine in 60 seconds'],
+  ['pers','What I’d tell myself on day 1 of {n}'],['use','Rate my {n} from 1 to 10: honest review'],['bts','What didn’t make the cut this week'],
+  ['use','{n}: cheap vs expensive, is it worth it?'],['sell','A small {n} product I’d love to make. Would it help you?']
+];
+function genIdeas(niche,n){
+  niche=(niche||'my niche').trim();const have=new Set(st.ideas.map(x=>x.text.toLowerCase()));const out=[];
+  for(const[r,t]of IDEAT){const x=t.replace('{n}',niche).replace(/^./,c=>c.toUpperCase());if(!have.has(x.toLowerCase()))out.push({id:uid(),text:x,rub:r,used:false,ts:Date.now()-out.length});if(out.length>=n)break}
+  return out;
+}
+const TIPS=['Done beats perfect. Your first 30 posts are practice, and practice is allowed to be ugly.','Hook in the first 2 seconds: say the result before you explain it.','Film 3 videos in one sitting. Setting up once saves an hour.','Reply to every comment in the first hour. Early replies tell the platform people care.','Steal formats, not content: note what works in your niche and do it your way.','Write the caption before you film. It keeps the video short and on point.','Post at the same times each week. Habit beats the “best time to post”.','Talk to one person, not to “everyone”. Picture a friend who is a step behind you.','Natural light from a window is better than a cheap ring light.','Keep a list of questions people ask you. Each one is a post.','Repurpose: one video can be a reel, a TikTok, a short and a carousel.','Captions on screen: most people watch with the sound off.','Your face in the first frame lifts views more than any trick.','Check stats once a week, not after every post. Daily numbers lie.','Spend 10 minutes commenting on posts in your niche before you post.','A series is easier than one-offs: “Day 4 of …” brings people back.','End with a question people can answer in one word.','Batch your editing on one day. Switching tasks costs focus.','Bad week? Post something small. A streak of tiny posts beats a perfect gap.','Save posts you envy into one folder. It is your idea bank on hard days.','Ten seconds is enough. Cut every sentence that does not earn its place.','Show the process, not only the result. Behind the scenes builds trust.','Use the same cover style so your grid looks like a brand.','Pin your best 3 posts so new visitors see them first.','Collaborate early: two small creators grow faster together.','Your bio should say who you help and with what, in one line.','Try one new format a week, keep the rest familiar.','Record ideas by voice the moment they come. They are gone in an hour.','Rest days are part of the plan. Burnout is what stops most creators.','Look back at day 1. You have come further than your stats say.'];
 const VIDEO=['Reels','TikTok','YouTube'];
 const PLATFORMS=['Reels','TikTok','YouTube','Blog','Telegram','Newsletter'];
-const QUICK=['Plan my morning with me','Check my day','How are my goals going?','Plan my content for next week','Rebalance today','Plan my week around my goals','I have 30 minutes. What now?'];
+const QUICK=['Plan my next 3 posts','Give me 5 ideas for my niche','Write a hook for my next post','How is my 30-day challenge going?','Check my day','Rebalance today','I have 30 minutes. What now?'];
 const FREE_AI=5;
 const KEY='rhythm.v2';
 let st,ts0=0,dict=null,tts=null,dl=null,desk=null,speaking=-1,view=today(),cur='today',hist=[],over=null,yearly=true,doneOpen=false,edId=null,coachFn=null,animList=true,sample=null,busy=false,abort=null;
 const foc={id:null,mode:'task',total:1500,left:1500,run:false,end:0,cr:0};
 const hot=window.claude&&window.claude.hot;
 
-const def=()=>({v:3,tasks:[],goals:[],water:{},medals:[],chat:[],ai:{},set:{start:540,end:1140,lunch:780,pa:600,pb:780},pro:null,sample:false,rec:[],days:{},ch:{},big:[],prefs:{sound:true,hap:true,tts:false},onb:true,offer:0,ideas:[],cal:{},species:'daisy',ts:0});
+const def=()=>({v:3,tasks:[],goals:[],water:{},medals:[],chat:[],ai:{},set:{start:540,end:1140,lunch:780,pa:600,pb:780},pro:null,sample:false,rec:[],days:{},ch:{},big:[],prefs:{sound:true,hap:true,tts:false},onb:true,offer:0,ideas:[],cal:{},species:'daisy',creator:null,ts:0});
 const save=(touch=true)=>{if(touch)st.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(touch)sync.push()};
 const day=k=>st.days[k]||(st.days[k]={});
 const load=()=>{try{const s=localStorage.getItem(KEY);return s?JSON.parse(s):null}catch(e){return null}};
@@ -876,7 +917,7 @@ function medalOk(id){
   if(id==='ritual')return Object.values(st.days).some(d=>d.am&&d.pm);
   if(id==='champ')return Object.values(st.ch).some(c=>c.done);
 }
-function chProg(id){const c=st.ch[id],C=CHAL.find(x=>x[0]===id);if(!c||!C)return 0;let n=0,k=c.start;const T=today();while(k<=T&&n<C[3]){if(C[4](k))n++;k=add(k,1)}return n}
+function chProg(id){const c=st.ch[id],C=CHAL.find(x=>x[0]===id);if(!c||!C)return 0;let n=0,k=c.start;let T=today();if(C[5]&&add(c.start,C[5]-1)<T)T=add(c.start,C[5]-1);while(k<=T&&n<C[3]){if(C[4](k))n++;k=add(k,1)}return n}
 function checkMedals(quiet){
   CHAL.forEach(C=>{const c=st.ch[C[0]];if(c&&!c.done&&chProg(C[0])>=C[3]){c.done=today();if(!quiet)setTimeout(()=>{toast('Challenge complete · <b>'+C[1]+'</b>');burst(innerWidth/2,innerHeight/2,50);sfx('level')},900)}});
   MEDALS.forEach(([id,n])=>{if(!st.medals.includes(id)&&medalOk(id)){st.medals.push(id);if(!quiet)setTimeout(()=>{toast('New medal · <b>'+n+'</b>','See',()=>location.hash='me');burst(innerWidth/2,90,30);sfx('level')},600)}});
@@ -886,8 +927,8 @@ function checkMedals(quiet){
 function makeSample(){
   st=def();st.sample=true;
   let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
-  st.goals=[{id:'g1',title:'Move my body',ic:'move',target:3,unit:'workouts',logs:{}},{id:'g2',title:'Read every day',ic:'read',target:5,unit:'sessions',logs:{}},{id:'g3',title:'Content and blog',ic:'create',target:3,unit:'posts',logs:{}}];
-  const pool=[['Prepare the quarterly report',90,1,1],['Team call',30,3,0],['Go through email',30,3,0],['New page mockup',120,2,1],['Review sales analytics',60,2,1],['Pay the bills',15,1,0],['Workout',60,2,0,'g1'],['Reply to the client about the contract',30,1,1],['Read a book chapter',30,4,0,'g2'],['Plan the week',30,2,1],['Buy groceries',30,4,0],['Review teammates’ work',45,3,0],['Blog post',90,2,1,'g3'],['Call the bank',15,3,0]];
+  st.goals=[{id:'g1',title:'Move my body',ic:'move',target:3,unit:'workouts',logs:{}},{id:'g2',title:'Read every day',ic:'read',target:5,unit:'sessions',logs:{}},{id:'g3',title:'Post 3 times a week',ic:'create',target:3,unit:'posts',logs:{}}];
+  const pool=[['Film 3 reels in one sitting',90,1,1],['Reply to comments',30,3,0],['Go through email',30,3,0],['Edit the tutorial video',120,2,1],['Check stats: what worked',60,2,1],['Pay the bills',15,1,0],['Workout',60,2,0,'g1'],['Reply to the brand email',30,1,1],['Read a book chapter',30,4,0,'g2'],['Plan the week',30,2,1],['Buy groceries',30,4,0],['Engage: 10 comments in my niche',45,3,0],['Write the carousel post',90,2,1,'g3'],['Day job shift',120,2,0]];
   const f=[.92,.55,.8,.62,.97,.74];
   for(let d=6;d>=1;d--){
     const k=add(today(),-d);let m=520;const n=5+Math.floor(r()*3);
@@ -900,23 +941,24 @@ function makeSample(){
     }
     st.water[k]=4+Math.floor(r()*5);
   }
-  [['Final version of the presentation',90,1,1],['Reply to the client about the contract',30,1,1],['Pay the bills',15,1,0],['New page mockup',60,2,1],['Team call',30,3,0],['Go through email',30,3,0],['Workout',60,2,0,'g1'],['Read a book chapter',30,4,0,'g2']].forEach(p=>st.tasks.push({id:uid(),title:p[0],dur:p[1],q:p[2],en:p[3],goal:p[4]||null,date:today(),start:null,pin:false,done:false,dm:null,focus:0}));
+  [['Film the morning routine reel',90,1,1],['Reply to the brand email',30,1,1],['Pay the bills',15,1,0],['Edit the tutorial video',60,2,1],['Reply to comments',30,3,0],['Go through email',30,3,0],['Workout',60,2,0,'g1'],['Read a book chapter',30,4,0,'g2']].forEach(p=>st.tasks.push({id:uid(),title:p[0],dur:p[1],q:p[2],en:p[3],goal:p[4]||null,date:today(),start:null,pin:false,done:false,dm:null,focus:0}));
   plan(today(),false);
   ofDay(today()).filter(t=>t.start!=null).sort((a,b)=>a.start-b.start).slice(0,2).forEach(t=>{t.done=true;t.dm=t.start+t.dur;t.focus=t.dur});
   st.tasks.push({id:uid(),title:'Book a dentist appointment',dur:15,q:4,en:0,goal:null,date:today(),start:null,pin:false,done:false,dm:null,focus:0});
   st.water[today()]=3;
   for(let d=6;d>=1;d--){const k=add(today(),-d),w=ofDay(k).filter(t=>t.q<=2)[0];st.days[k]={energy:1+Math.floor(r()*3),mood:1+Math.floor(r()*4),am:d!==3,pm:d%2===0,rate:d%2===0?3+Math.floor(r()*3):undefined,win:w?w.id:undefined}}
-  const tw=ofDay(today()).find(t=>t.title==='Final version of the presentation');
+  const tw=ofDay(today()).find(t=>t.title==='Film the morning routine reel');
   st.days[today()]={energy:2,mood:3,am:true,win:tw&&tw.id};
   const rd={id:'r1',title:'Read a book chapter',dur:30,q:4,en:0,goal:'g2',start:null,rule:'daily',dow:0,from:today(),skip:[]};st.rec.push(rd);
   ofDay(today()).filter(t=>t.title===rd.title).forEach(t=>t.rid='r1');
   const Y=new Date().getMonth()>=9?new Date().getFullYear()+1:new Date().getFullYear();
-  st.big.push({id:'b1',title:'Launch my blog and reach 1,000 readers',year:Y,ms:['Pick the niche and write 5 posts','Set up the site and newsletter','Publish weekly, first 100 readers','Start short videos for reach','Guest post on two blogs','First collaboration','Reach 400 readers','Summer series: 8 posts','Launch a free guide','Reach 700 readers','Run a reader survey','Reach 1,000 readers'].map((t,i)=>({m:i+1,t,ok:false}))});
-  st.ch.water={start:add(today(),-5)};st.ch.nopro={start:add(today(),-6)};
-  st.tasks.forEach(t=>{if(t.done&&/Blog post|report/.test(t.title)&&t.date<today())t.act=Math.round(t.dur*1.6/5)*5;if(t.done&&/email/i.test(t.title)&&t.date<today())t.act=t.dur});
-  [['Blog · morning routine: publishing',-4,'pers'],['Blog · my planner template: publishing',-2,'sell'],['Reels · 3 focus tricks: publishing',-1,'use']].forEach(([n,o,rb])=>st.tasks.push({id:uid(),title:n,dur:15,q:1,en:0,goal:'g3',date:add(today(),o),start:960,pin:false,done:true,dm:975,focus:0,rub:rb}));
+  st.big.push({id:'b1',title:'Grow to 1,000 followers on Reels',year:Y,ms:['Pick the niche and post 12 times','Find my 3 best formats','First 100 followers','Start a weekly series','First collaboration','Reach 300 followers','A post with 10k views','Launch a free checklist','Reach 600 followers','First small brand deal','Run a follower Q&A','Reach 1,000 followers'].map((t,i)=>({m:i+1,t,ok:false}))});
+  st.ch.c30={start:add(today(),-8)};st.ch.nopro={start:add(today(),-6)};st.creator={niche:'productivity',plats:['Reels','TikTok'],level:0,ppw:3};st.lastPlat='Reels';
+  st.tasks.forEach(t=>{if(t.done&&/carousel|tutorial/.test(t.title)&&t.date<today())t.act=Math.round(t.dur*1.6/5)*5;if(t.done&&/email/i.test(t.title)&&t.date<today())t.act=t.dur});
+  [['Reels · why I started posting: publishing',-8,'pers'],['TikTok · my desk setup: publishing',-6,'bts'],['Reels · morning routine: publishing',-4,'pers'],['TikTok · my planner template: publishing',-2,'sell'],['Reels · 3 focus tricks: publishing',-1,'use'],['TikTok · 3 focus tricks: publishing',1,'use']].forEach(([n,o,rb])=>st.tasks.push({id:uid(),title:n,dur:15,q:1,en:0,goal:'g3',date:add(today(),o),start:o>0?null:960,pin:false,done:o<0,dm:o<0?975:null,focus:0,rub:rb}));
+  st.tasks.push({id:uid(),title:'TikTok · 3 focus tricks: editing',dur:45,q:2,en:0,goal:'g3',date:today(),start:null,pin:false,done:false,dm:null,focus:0,rub:'use'});
   [['Early bird price for the template pack','sell'],['What my desk looks like at 7 am','bts'],['Why I quit hustle culture','pers'],['5 apps I actually use every day','use'],['How I plan content for a month in one hour','use']].forEach(([t,rb],i)=>st.ideas.push({id:'i'+i,text:t,rub:rb,used:false,ts:Date.now()-i*36e5}));
-  const mv=ofDay(today()).find(t=>t.title==='New page mockup');if(mv)mv.moves=3;
+  const mv=ofDay(today()).find(t=>t.title==='Edit the tutorial video');if(mv)mv.moves=3;
   st.onb=false;
   checkMedals(true);
   return st;
@@ -1068,7 +1110,7 @@ function rToday(){
   $('#sampleNote').innerHTML=st.sample?'<div class="card dh" style="padding:14px 16px"><p class="mute" style="margin:0">This is a sample week: Rhythm after a few days of use.</p><button class="pill" data-clear="1">Start from scratch</button></div>':'';
   const c=coach();coachFn=c&&c.f;
   $('#coach').hidden=!c;if(c){$('#coacht').textContent=c.t;$('#coachb').textContent=c.b;$('#coacha').dataset.ask=c.a||'Check my day: what slipped, what\'s at risk, and what should I do next?'}
-  rOrbit();rTiles();rGarden();rRitual();rOffer();
+  rOrbit();rTiles();rGarden();rC30();rRitual();rOffer();
   const und=ts.filter(t=>!t.done),nx=nextTask(ts);
   if(nx){const dm=nx.start-nowMin();setTimeout(ncdTick);$('#nextc').innerHTML=`<div class="next"><div class="nexth"><small>${view!==T?'First up':dm<=0?'Now':'Next up'}</small><span>${view===T?(dm>0?'starts in ':'ends in ')+'<b id="ncd" data-a="'+nx.start+'" data-b="'+(nx.start+nx.dur)+'"></b>':hm(nx.start)}</span></div>${view===T&&dm<=0?'<div class="nprog"><s id="nprog"></s></div>':''}${rowH(nx,0)}<div class="slide" data-sl="${nx.id}"><div class="fl"></div><span>slide to complete</span><button class="kn" aria-label="Complete ${esc(nx.title)}">${ic('arrow')}</button></div></div>`}else $('#nextc').innerHTML='';
   const G=[['Morning',t=>t.start<720],['Afternoon',t=>t.start>=720&&t.start<1020],['Evening',t=>t.start>=1020]];
@@ -1103,6 +1145,23 @@ function rGarden(){
   $('#gcap').textContent=bloom?bloom+' in bloom':'';
   $('#garden').innerHTML=`<svg viewBox="0 0 400 64" preserveAspectRatio="none"><path d="M0 26 Q70 4 160 20 T400 12 V64 H0z" fill="rgba(255,255,255,.14)"/><path d="M0 46 Q120 26 230 42 T400 36 V64 H0z" fill="rgba(60,40,140,.3)"/></svg><div class="gplants">${wd.map((k,i)=>`<div class="${k===T?'tdp':''}">${plantSVG(sc[i],i,st.species)}<small>${DS[pd(k).getDay()][0]}</small></div>`).join('')}</div>`;
 }
+function rC30(){
+  const T=today(),c=st.ch.c30,el=$('#c30');
+  if(view!==T||st.sample&&!c){el.innerHTML='';return}
+  if(!c){el.innerHTML=st.creator?`<div class="card c30"><div><small class="ey">For new creators</small><h3>30 days of content</h3><p class="mute" style="margin-top:6px">Publish on 12 of the next 30 days. A short tip every day and a plan that never asks for more than you have.</p></div><div class="acts"><button class="pill w" data-c30="go">Start today</button></div></div>`:'';return}
+  const n=chProg('c30'),dn=Math.min(30,Math.round((pd(T)-pd(c.start))/864e5)+1),over=dn>=30&&add(c.start,29)<T;
+  let dots='';for(let i=0;i<30;i++){const k=add(c.start,i),pub=k<=T&&CHAL[0][4](k);dots+=`<i class="${pub?'cy':k<T?'cm':''}${k===T?' ct':''}" title="Day ${i+1}"></i>`}
+  if(c.done||over){el.innerHTML=`<div class="card c30"><div><small class="ey">30 days of content · ${c.done?'complete':'round over'}</small><h3><b>${n}</b>${c.done?'posts. You did it.':'of 12 posts'}</h3><p class="mute" style="margin-top:6px">${c.done?'Most people stop in week two. You built a habit: keep the rhythm, or raise the bar for the next round.':'Every post counted. Start a new round with what you learned.'}</p></div><div class="c30d">${dots}</div><div class="acts">${c.done?'<button class="pill w" data-c30="wrap">See my Wrapped</button>':''}<button class="pill${c.done?'':' w'}" data-c30="go">Start a new round</button></div></div>`;return}
+  const nx=st.tasks.filter(t=>!t.done&&t.date>=T&&isPub(t)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)[0];
+  const step=nx&&ofDay(T).filter(t=>!t.done&&/:\s/.test(t.title)&&!isPub(t))[0];
+  const when=nx?(nx.date===T?'today':nx.date===add(T,1)?'tomorrow':DAYS[pd(nx.date).getDay()]):'';
+  const need=12-n,exp=12*(dn-1)/30;
+  el.innerHTML=`<div class="card c30"><div class="dh" style="align-items:flex-start"><div><small class="ey">30 days of content · day ${dn}</small><h3><b>${n}</b>of 12 posts</h3><p class="mute" style="margin-top:4px">${need<=0?'Goal reached. Everything now is a bonus.':dn===1?'Day one. One small step today is enough.':n>=exp+1?'Ahead of pace. Keep it light.':n>=exp-1?'On pace: about one post every two or three days.':'Behind a little. One small post today puts you back.'}</p></div></div><div class="c30d">${dots}</div>${nx?`<div class="c30n"><p><small>Next post · ${when}</small>${esc(nx.title.replace(/:\s*publishing$/i,''))}</p>${step?`<button class="pill w" data-ed="${step.id}">Today: ${esc(step.title.split(': ').pop())}</button>`:''}</div>`:`<div class="c30n"><p><small>No post planned</small>Turn an idea into a post in one tap</p><button class="pill w" data-c30="idea">Plan a post</button></div>`}<div class="c30t"><small>Tip for day ${dn}</small><p>${TIPS[(dn-1)%TIPS.length]}</p></div></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c30]');if(!b)return;const a=b.dataset.c30;
+  if(a==='go'){snap();st.ch.c30={start:today()};burst(...center(b),30);sfx('win');commit();toast('Day 1 of 30. Your tip is waiting.')}
+  else if(a==='wrap')openWrap();
+  else if(a==='idea'){location.hash='ideas'}});
 function rRitual(){
   const T=today(),h=new Date().getHours(),d=st.days[T]||{},ts=ofDay(T);let html='';
   if(view===T){
@@ -1113,7 +1172,7 @@ function rRitual(){
   $('#ritual').innerHTML=html;
 }
 function rOffer(){
-  $('#offer').innerHTML=st.offer===1&&!st.pro?`<div class="card offer stack"><div><h3>Your plan is ready. Want the full coach?</h3><p class="mute" style="margin-top:6px">Pro gives you an unlimited AI coach, content plans, the weekly review and day templates. 7 days free, no card in this demo.</p></div><div class="acts"><button class="pill w" data-offer="try">Start 7 days free</button><button class="pill" data-offer="no">Not now</button></div></div>`:'';
+  $('#offer').innerHTML=st.offer===1&&!st.pro?`<div class="card offer stack"><div><h3>Your plan is ready. Want the full coach?</h3><p class="mute" style="margin-top:6px">Pro gives you an unlimited coach for hooks, scripts and captions, content plans from your idea bank, the weekly review and day templates. 7 days free, no card in this demo.</p></div><div class="acts"><button class="pill w" data-offer="try">Start 7 days free</button><button class="pill" data-offer="no">Not now</button></div></div>`:'';
 }
 function rWeek(){
   const T=today(),days=[...Array(7)].map((_,i)=>add(T,i-6));
@@ -1245,6 +1304,8 @@ function ctx(){
     recentDays:[...Array(7)].map((_,i)=>{const k=add(T,i-7),d=st.days[k]||{};return{date:k,energy:d.energy||null,mood:d.mood||null,rating:d.rate||null,note:d.note||null}}),
     repeating:st.rec.map(r=>({title:r.title,rule:r.rule,minutes:r.dur})),
     bigGoals:st.big.map(b=>({id:b.id,title:b.title,year:b.year,milestones:b.ms.map(m=>({month:m.m,title:m.t,done:!!m.ok}))})),
+    creator:st.creator?{niche:st.creator.niche,platforms:st.creator.plats,level:ONB_LVL[st.creator.level||0][0],postsPerWeek:st.creator.ppw}:null,
+    challenge30:st.ch.c30?{started:st.ch.c30.start,day:Math.min(30,Math.round((pd(T)-pd(st.ch.c30.start))/864e5)+1),postsPublished:chProg('c30'),target:12}:null,
     challenges:Object.keys(st.ch).map(id=>{const C=CHAL.find(c=>c[0]===id);return C?{title:C[1],progress:chProg(id)+'/'+C[3]}:null}).filter(Boolean),
     ideaBank:st.ideas.slice(0,40).map(x=>({id:x.id,text:x.text,rubric:RUB[x.rub][0],used:x.used})),
     realPace:Object.fromEntries(Object.entries(CAL).map(([k,v])=>[k,'takes '+v.r.toFixed(1)+'× the estimate'])),
@@ -1261,6 +1322,7 @@ Rules:
 - Use the extra signals: tasks with "moved" 3+ times are stuck (ask what is in the way, suggest splitting, a 5-minute start, or dropping); "realPace" says how much longer kinds of work really take, so plan with real durations; "forecastToday" is the expected number of tasks finished; "contentMix" shows this month's posts by rubric (selling, personal, useful, behind the scenes): keep it balanced and use ideas from "ideaBank" first.
 - Respect the day hours, lunch, peak energy and today's energy level: demanding work goes into peak hours, and on a low-energy day plan about 70% of the hours. Don't overload a day; when it is overloaded, say honestly what to drop.
 - Spoken input may be messy: infer titles, dates (today/tomorrow/weekdays relative to "now"), times and priorities.
+- Most users are new creators (see "creator": niche, platforms, level, posts per week) who want to post consistently without burning out. Think like a patient mentor for beginners: small doable steps, simple formats (talking head, list, before/after, day in my life), one platform done well before adding more, done is better than perfect. Tie ideas, hooks and captions to their niche. When they fall behind in the 30-day challenge ("challenge30"), shrink the next post instead of adding more work, and never shame them.
 - Be warm, direct and brief: at most about 120 words, short "- " bullet lists, times as HH:MM, **bold** for the key point. No headings, no emoji.
 - Reply in the language the user writes in.`;
 const TOOLS=[
@@ -1557,36 +1619,47 @@ $('#bdf').addEventListener('submit',e=>{
 
 /* onboarding */
 let ob=null;
-function openOnb(){ob={step:0,goals:[],peak:1,start:540,end:1140,lines:''};rOnb();$('#ob').showModal()}
+function openOnb(){const c=!st.sample&&st.creator||{};ob={step:0,niche:c.niche||'',plats:c.plats||['Reels','TikTok'],lvl:c.level??0,time:1,peak:1,start:540,end:1140,ch:true,lines:''};rOnb();$('#ob').showModal()}
+function onbPlan(){const O=ob,ppw=ONB_TIME[O.time][2],ids=genIdeas(O.niche,8);return{ppw,ids,posts:ids.slice(0,ppw)}}
 function rOnb(){
-  const O=ob,dots='<div class="steps">'+[0,1,2].map(i=>`<i class="${i<=O.step?'f':''}"></i>`).join('')+'</div>';let h='';
-  if(O.step===0)h=`<span class="orb" style="width:54px;height:54px;display:block;margin-bottom:14px"></span><h2>Welcome to Rhythm</h2><p class="mute" style="margin-top:8px">A planner that sizes your day to your energy, with a coach that keeps you on track. What do you want more of?</p><div class="opts">${ONB_GOALS.map(([n,c,u],i)=>`<button type="button" class="opt" data-og="${i}" aria-pressed="${O.goals.includes(i)}"><b>${n}</b><small>${c} ${u} a week</small></button>`).join('')}</div>`;
-  else if(O.step===1)h=`<h2>When do you have the most energy?</h2><p class="mute" style="margin-top:8px">Important work goes there. You can change it later.</p><div class="opts">${ONB_PEAK.map(([n,t],i)=>`<button type="button" class="opt" data-op="${i}" aria-pressed="${O.peak===i}"><b>${n}</b><small>${t}</small></button>`).join('')}</div><div class="two fg"><label>My day starts<input class="field" type="time" id="o-s" value="${hm(O.start)}" step="900"></label><label>and ends<input class="field" type="time" id="o-e" value="${hm(O.end)}" step="900"></label></div>`;
-  else h=`<h2>Your first plan</h2><p class="mute" style="margin-top:8px">What do you want to get done today? One task per line. “45m”, “10:30” and “!” work too.</p><textarea class="field" id="o-t" style="margin-top:12px" placeholder="Finish the presentation 90m !&#10;Call the bank 15m&#10;Workout 18:00">${esc(O.lines)}</textarea>`;
-  const nav=`<div class="dact"><button type="button" class="pill" data-on="${O.step?'back':'skip'}">${O.step?'Back':'Look at the sample week'}</button><button type="button" class="pill g" data-on="next">${O.step<2?'Next':'Plan my day'}</button></div>`;
+  const O=ob,N=4,dots='<div class="steps">'+[...Array(N)].map((_,i)=>`<i class="${i<=O.step?'f':''}"></i>`).join('')+'</div>';let h='';
+  if(O.step===0)h=`<span class="orb" style="width:54px;height:54px;display:block;margin-bottom:14px"></span><h2>Post consistently, <em class="serif">without burning out</em></h2><p class="mute" style="margin-top:8px">Rhythm turns your ideas into a weekly posting plan that fits your real life, with a coach that keeps you going. What will you post about?</p><input class="field" id="o-n" style="margin-top:14px" maxlength="40" placeholder="e.g. home workouts, vegan baking, UX design" value="${esc(O.niche)}"><div class="chips">${ONB_NICHE.map(n=>`<button type="button" class="fch" data-oni="${n}" aria-pressed="${O.niche===n}">${n}</button>`).join('')}</div>`;
+  else if(O.step===1)h=`<h2>Where do you post?</h2><p class="mute" style="margin-top:8px">Pick one or two to start. More platforms is how most people burn out.</p><div class="chips">${PLATFORMS.map(p=>`<button type="button" class="fch" data-opl="${p}" aria-pressed="${O.plats.includes(p)}">${p}</button>`).join('')}</div><h3 style="margin-top:20px">Where are you now?</h3><div class="opts">${ONB_LVL.map(([n,t],i)=>`<button type="button" class="opt" data-olv="${i}" aria-pressed="${O.lvl===i}"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
+  else if(O.step===2)h=`<h2>How much time a week?</h2><p class="mute" style="margin-top:8px">Be honest: a plan you keep beats a plan you admire.</p><div class="opts">${ONB_TIME.map(([n,t],i)=>`<button type="button" class="opt" data-oti="${i}" aria-pressed="${O.time===i}"><b>${n}</b><small>${t}</small></button>`).join('')}</div><h3 style="margin-top:20px">When do you have the most energy?</h3><p class="hint">Filming and writing go there.</p><div class="opts">${ONB_PEAK.map(([n,t],i)=>`<button type="button" class="opt" data-op="${i}" aria-pressed="${O.peak===i}"><b>${n}</b><small>${t}</small></button>`).join('')}</div><div class="two fg"><label>My day starts<input class="field" type="time" id="o-s" value="${hm(O.start)}" step="900"></label><label>and ends<input class="field" type="time" id="o-e" value="${hm(O.end)}" step="900"></label></div>`;
+  else{const P=onbPlan(),pl=O.plats.length?O.plats:['Reels'];h=`<h2>Your first <em class="serif">week</em></h2><p class="mute" style="margin-top:8px">${P.ppw} posts about ${esc(O.niche||'your niche')}, each split into small steps on the days before it goes out. ${P.ids.length-P.ppw} more ideas wait in your idea bank.</p><div class="obw">${P.posts.map((x,i)=>`<div><span class="rb" style="background:${RUB[x.rub][1]}">${RUB[x.rub][0]}</span><b>${esc(x.text)}</b><small>${pl[i%pl.length]}</small></div>`).join('')}</div><label class="tgl" style="margin-top:14px"><span><b>Join the 30-day challenge</b><br><small class="note">Publish on 12 of the next 30 days. A tip every day.</small></span><input type="checkbox" class="sw" id="o-ch"${O.ch?' checked':''}></label><label class="fg" style="margin-top:12px">Anything else for today? Optional, one per line<textarea class="field" id="o-t" rows="2" placeholder="Reply to comments 20m&#10;Gym 18:00">${esc(O.lines)}</textarea></label>`}
+  const nav=`<div class="dact"><button type="button" class="pill" data-on="${O.step?'back':'skip'}">${O.step?'Back':'Look at the sample week'}</button><button type="button" class="pill g" data-on="next">${O.step<N-1?'Next':O.ch?'Start my 30 days':'Plan my week'}</button></div>`;
   $('#obc').innerHTML=dots+h+nav;
 }
 function onbFinish(){
-  const O=ob,P=ONB_PEAK[O.peak],keep={pro:st.pro,prefs:st.prefs};
+  const O=ob,P=ONB_PEAK[O.peak],keep={pro:st.pro,prefs:st.prefs},plats=O.plats.length?O.plats:['Reels'],niche=O.niche.trim()||'my niche';
+  O.niche=niche;const pp=onbPlan();
   st=def();st.pro=keep.pro;st.prefs=keep.prefs;
   st.set={start:O.start,end:Math.max(O.end,O.start+240),lunch:780,pa:Math.max(P[2],O.start),pb:Math.min(P[3],Math.max(O.end,O.start+240))};
   if(st.set.pb<=st.set.pa){st.set.pa=O.start;st.set.pb=O.start+180}
-  O.goals.forEach(i=>{const[n,c,u]=ONB_GOALS[i];st.goals.push({id:uid(),title:n,ic:icFor(n+' '+u),target:c,unit:u,logs:{}})});
+  st.creator={niche,plats,level:O.lvl,ppw:pp.ppw};st.lastPlat=plats[0];
+  st.goals.push({id:uid(),title:'Post '+pp.ppw+' times a week',ic:'create',target:pp.ppw,unit:'posts',logs:{}});
+  const ts=localContent(pp.posts.map(x=>x.text),plats,pp.ppw,1,today());
+  pp.posts.forEach(x=>{x.used=true;ts.filter(t=>t.title.split(' · ').slice(1).join(' · ').startsWith(x.text)).forEach(t=>t.rub=x.rub)});
+  st.tasks.push(...ts);st.ideas=pp.ids;
   O.lines.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20).forEach(l=>{const p=parse(l);st.tasks.push({id:uid(),title:p.title||l,dur:p.dur||30,q:p.q||2,en:p.q===1||(p.dur||30)>=60?1:0,goal:null,date:today(),start:p.start,pin:p.start!=null,done:false,dm:null,focus:0})});
+  if(O.ch)st.ch.c30={start:today()};
   st.onb=true;st.offer=st.pro?0:1;view=today();
-  const left=st.tasks.length?plan(today(),true):[];over=left.length?{date:today(),ids:left.map(t=>t.id)}:null;
+  const left=ofDay(today()).length?plan(today(),true):[];over=left.length?{date:today(),ids:left.map(t=>t.id)}:null;
   hist=[];animList=true;$('#ob').close();location.hash='today';enter=true;commit();
-  setTimeout(()=>{burst(innerWidth/2,innerHeight/3,60);sfx('level');toast(st.tasks.length?'Your day is planned: <b>'+ofDay(today()).filter(t=>t.start!=null).length+' tasks</b> in your best hours':'All set. Add your first task.')},250);
+  setTimeout(()=>{burst(innerWidth/2,innerHeight/3,60);sfx('level');toast('Your first week is ready: <b>'+pp.ppw+' posts</b> in small steps')},250);
 }
 $('#ob').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!ob)return;const D=b.dataset,O=ob;
-  if(D.og!=null){const i=+D.og;O.goals=O.goals.includes(i)?O.goals.filter(x=>x!==i):[...O.goals,i];sfx('tap');rOnb()}
+  if(D.oni!=null){O.niche=O.niche===D.oni?'':D.oni;sfx('tap');rOnb()}
+  else if(D.opl!=null){O.plats=O.plats.includes(D.opl)?O.plats.filter(x=>x!==D.opl):[...O.plats,D.opl];sfx('tap');rOnb()}
+  else if(D.olv!=null){O.lvl=+D.olv;if(O.lvl===0&&O.time>1)O.time=1;sfx('tap');rOnb()}
+  else if(D.oti!=null){O.time=+D.oti;sfx('tap');rOnb()}
   else if(D.op!=null){O.peak=+D.op;sfx('tap');rOnb()}
-  else if(D.on==='skip'){st.onb=true;save();$('#ob').close();enter=true;scrollTo(0,0);rToday();toast('This is a sample week. Start your own from Me, any time.')}
+  else if(D.on==='skip'){st.onb=true;save();$('#ob').close();enter=true;scrollTo(0,0);rToday();toast('This is a sample week of a new creator. Start your own from Me, any time.')}
   else if(D.on==='back'){O.step--;rOnb()}
-  else if(D.on==='next'){if(O.step<2){O.step++;rOnb()}else onbFinish()}
+  else if(D.on==='next'){if(O.step===0&&!O.niche.trim()){toast('Pick a topic or type your own');$('#o-n').focus();return}if(O.step===1&&!O.plats.length){toast('Choose at least one platform');return}if(O.step<3){O.step++;rOnb()}else onbFinish()}
 });
-$('#ob').addEventListener('input',e=>{if(!ob)return;const v=e.target;if(v.id==='o-s')ob.start=toMin(v.value)??ob.start;if(v.id==='o-e')ob.end=toMin(v.value)??ob.end;if(v.id==='o-t')ob.lines=v.value});
+$('#ob').addEventListener('input',e=>{if(!ob)return;const v=e.target;if(v.id==='o-n'){ob.niche=v.value;document.querySelectorAll('#obc [data-oni]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.oni===v.value.trim()))}if(v.id==='o-s')ob.start=toMin(v.value)??ob.start;if(v.id==='o-e')ob.end=toMin(v.value)??ob.end;if(v.id==='o-t')ob.lines=v.value;if(v.id==='o-ch'){ob.ch=v.checked;const n=$('#obc [data-on=next]');if(n)n.textContent=ob.ch?'Start my 30 days':'Plan my week'}});
 $('#ob').addEventListener('cancel',()=>{st.onb=true;save()});
 
 /* voice */
@@ -1827,6 +1900,7 @@ function addIdea(text){text=String(text).trim().slice(0,200);if(!text)return;st.
 document.addEventListener('submit',e=>{if(e.target.id!=='tq')return;e.preventDefault();const v=$('#tq-in').value;if(!v.trim())return $('#tq-in').focus();addIdea(v);burst(...center($('#t-ideas')),18)});
 $('#iform').addEventListener('submit',e=>{e.preventDefault();addIdea($('#i-in').value);$('#i-in').value=''});
 $('#i-mic').onclick=()=>{if(vTarget==='idea')vStop(false);else listen('idea')};
+$('#igen').onclick=()=>{let n=st.creator&&st.creator.niche;if(!n){n=prompt('What do you post about?','');if(!n||!n.trim())return;st.creator={niche:n.trim(),plats:[st.lastPlat||'Reels'],level:0,ppw:3}}const xs=genIdeas(n,5);if(!xs.length){toast('You have every starter idea for '+esc(n)+'. Ask the coach for fresh angles.');return}snap();st.ideas.unshift(...xs);ifil='all';commit();burst(...center($('#igen')),24);sfx('win');toast('<b>'+xs.length+' ideas</b> for '+esc(n)+' added','Undo',undo)};
 $('#isort').onclick=()=>ask('Sort my idea bank into rubrics (selling, personal, useful, behind the scenes) with update_ideas, sharpen weak ideas into catchy angles, and tell me which 3 to post first and why.','Sort my idea bank');
 function ideaToPost(id){
   const x=st.ideas.find(i=>i.id===id);if(!x)return;snap();
