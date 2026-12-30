@@ -53,6 +53,7 @@
   <div class="score"><div class="num" id="tScore"></div><div style="flex:1 1 200px"><div class="small mute" data-t="scoreLbl"></div><div class="meter" style="margin-top:8px"><i id="tMeter"></i></div></div></div>
   <p class="lead" id="tMoon"></p>
   <div id="tRetro"></div>
+  <div id="tAff"></div>
   <h3 style="margin-top:28px" data-t="mainInf"></h3>
   <div class="cards" id="tCards"></div>
   <div id="tExtra"></div>
