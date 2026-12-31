@@ -29,14 +29,9 @@ const CARD_PAL=[
 shareCard=async function(f,S0){const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  try{await document.fonts.load("64px Marcellus");await document.fonts.load("34px Manrope");await document.fonts.load("700 34px Manrope")}catch(e){}
  const hi=headIdx(f.score),P=CARD_PAL[hi];let sd=affSeed(S0)||1;const rnd=()=>{sd=Math.imul(sd^sd>>>15,1|sd);sd^=sd+Math.imul(sd^sd>>>7,61|sd);return((sd^sd>>>14)>>>0)/4294967296};
- /* sky */
- const sg=x.createLinearGradient(0,0,0,H);sg.addColorStop(0,P.sky[0]);sg.addColorStop(.55,P.sky[1]);sg.addColorStop(1,P.sky[2]);x.fillStyle=sg;x.fillRect(0,0,W,H);
- /* stars */
  const SPD="M0 -10C.9 -2.3 2.3 -.9 10 0C2.3 .9 .9 2.3 0 10C-.9 2.3 -2.3 .9 -10 0C-2.3 -.9 -.9 -2.3 0 -10Z";
- for(let i=0;i<P.stars;i++){const sx=rnd()*W,sy=rnd()*820,r=rnd();x.fillStyle=`rgba(255,255,255,${.35+r*.55})`;
-  if(r>.9&&(sy<250||sy>640)){x.save();x.translate(sx,sy);x.scale(.8+r,.8+r);x.fill(new Path2D(SPD));x.restore()}else{x.beginPath();x.arc(sx,sy,1+r*2.2,0,7);x.fill()}}
- /* illustrated scene: element of the Sun sign, colours of the tone */
- const si=sign(f.N.sun);cardScene(x,P,hi,si%4,rnd,W,H);cardGrain(x,W,H);cardConst(x,si,P,800,56,200);
+ /* illustrated scene chosen by the tone of the person's day */
+ cardScene(x,P,hi,rnd,W,H);cardGrain(x,W,H);
  /* logo */
  {x.save();x.translate(64,36);x.scale(1.05,1.05);const PP=[[14,66,.34],[27,49,.46],[38,57,.3],[50,28,0],[62,51,.46],[73,43,.34],[86,66,.32]];x.lineCap="round";x.lineJoin="round";
   x.strokeStyle=P.txt;x.lineWidth=2.8;x.stroke(new Path2D("M6 80Q50 70 94 80"));x.strokeStyle=P.acc;x.lineWidth=1.6;x.beginPath();PP.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();
@@ -53,7 +48,7 @@ shareCard=async function(f,S0){const W=1080,H=1350,c=document.createElement("can
  const recs=dayRecs(f),px=60,pw=W-120,pad=30;x.font="23px Manrope, sans-serif";
  const rl=recs.map(r=>({r,lines:wrapText(x,r.t,pw-2*pad-28).slice(0,2)}));
  const ph=pad*2+rl.reduce((s,o)=>s+32+o.lines.length*31+10,0)+40,py=H-50-ph;
- x.fillStyle="rgba(255,255,255,.82)";x.beginPath();x.roundRect?x.roundRect(px,py,pw,ph,28):x.rect(px,py,pw,ph);x.fill();
+ x.fillStyle="rgba(255,255,255,.74)";x.beginPath();x.roundRect?x.roundRect(px,py,pw,ph,28):x.rect(px,py,pw,ph);x.fill();
  let yy=py+pad+6;const col={good:"#1f8a72",bad:"#c24f35"};
  for(const o of rl){yy+=22;x.fillStyle=col[o.r.k];x.beginPath();x.arc(px+pad+8,yy-8,7,0,7);x.fill();x.font="700 23px Manrope, sans-serif";x.fillText(o.r.l,px+pad+28,yy);const w1=x.measureText(o.r.l+"  ").width;
   x.fillStyle="#6c5d80";x.font="23px Manrope, sans-serif";x.fillText(o.r.h,px+pad+28+w1,yy);yy+=10;x.fillStyle="#3d2c55";for(const l of o.lines){yy+=31;x.fillText(l,px+pad+28,yy)}yy+=20}
