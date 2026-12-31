@@ -34,17 +34,9 @@ shareCard=async function(f,S0){const W=1080,H=1350,c=document.createElement("can
  /* stars */
  const SPD="M0 -10C.9 -2.3 2.3 -.9 10 0C2.3 .9 .9 2.3 0 10C-.9 2.3 -2.3 .9 -10 0C-2.3 -.9 -.9 -2.3 0 -10Z";
  for(let i=0;i<P.stars;i++){const sx=rnd()*W,sy=rnd()*820,r=rnd();x.fillStyle=`rgba(255,255,255,${.35+r*.55})`;
-  if(r>.9){x.save();x.translate(sx,sy);x.scale(.8+r,.8+r);x.fill(new Path2D(SPD));x.restore()}else{x.beginPath();x.arc(sx,sy,1+r*2.2,0,7);x.fill()}}
- /* sun or moon */
- const cx=hi===2?760+rnd()*160:hi===3?720+rnd()*200:240+rnd()*600,cy=P.sunY,R=hi===3?70:hi===2?90:130;
- const gl=x.createRadialGradient(cx,cy,R*.6,cx,cy,R*4);gl.addColorStop(0,P.glow);gl.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gl;x.fillRect(0,0,W,H);
- if(P.moon){const o=document.createElement("canvas");o.width=o.height=R*2+4;const q=o.getContext("2d");q.fillStyle=P.sun;q.beginPath();q.arc(R+2,R+2,R,0,7);q.fill();q.globalCompositeOperation="destination-out";q.beginPath();q.arc(R+2+R*.45,R+2-R*.3,R*.88,0,7);q.fill();x.drawImage(o,cx-R-2,cy-R-2)}
- else{x.fillStyle=P.sun;x.globalAlpha=.95;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.globalAlpha=1}
- /* clouds */
- if(P.clouds)for(let i=0;i<4;i++){const kx=i%2?W-60-rnd()*200:60+rnd()*200,ky=(i<2?250:330)+rnd()*60,s=.8+rnd()*1.4;x.fillStyle=`rgba(255,255,255,${.18+rnd()*.22})`;x.beginPath();x.ellipse(kx,ky,130*s,26*s,0,0,7);x.ellipse(kx-40*s,ky-14*s,60*s,30*s,0,0,7);x.ellipse(kx+38*s,ky-20*s,70*s,36*s,0,0,7);x.fill()}
- /* mountain ridges, unique to the person and the day */
- P.ridge.forEach((col,i)=>{const base=860+i*120,amp=150-i*30,a=rnd()*6,b=rnd()*6,fq=.004+rnd()*.003;x.fillStyle=col;x.beginPath();x.moveTo(0,H);
-  for(let px=0;px<=W;px+=6){const t=Math.abs(Math.sin(px*fq+a))*.65+Math.abs(Math.sin(px*fq*2.3+b))*.35;x.lineTo(px,base-amp*t+i*10)}x.lineTo(W,H);x.closePath();x.fill()});
+  if(r>.9&&(sy<250||sy>640)){x.save();x.translate(sx,sy);x.scale(.8+r,.8+r);x.fill(new Path2D(SPD));x.restore()}else{x.beginPath();x.arc(sx,sy,1+r*2.2,0,7);x.fill()}}
+ /* illustrated scene: element of the Sun sign, colours of the tone */
+ const si=sign(f.N.sun);cardScene(x,P,hi,si%4,rnd,W,H);cardGrain(x,W,H);cardConst(x,si,P,800,56,200);
  /* logo */
  {x.save();x.translate(64,36);x.scale(1.05,1.05);const PP=[[14,66,.34],[27,49,.46],[38,57,.3],[50,28,0],[62,51,.46],[73,43,.34],[86,66,.32]];x.lineCap="round";x.lineJoin="round";
   x.strokeStyle=P.txt;x.lineWidth=2.8;x.stroke(new Path2D("M6 80Q50 70 94 80"));x.strokeStyle=P.acc;x.lineWidth=1.6;x.beginPath();PP.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();
@@ -53,7 +45,7 @@ shareCard=async function(f,S0){const W=1080,H=1350,c=document.createElement("can
  x.fillStyle=P.txt;x.globalAlpha=.85;x.font="30px Manrope, sans-serif";x.fillText(fmtDay(day)+" · "+S0.name,80,192);x.globalAlpha=1;
  /* affirmation, centred over the sky */
  const aq=lang==="ru"?"«"+dayAff(f,S0)+"»":"\u201C"+dayAff(f,S0)+"\u201D";let fs=88,lines;for(;;){x.font=fs+"px Marcellus, serif";lines=wrapText(x,aq,920);if(lines.length<=3||fs<=56)break;fs-=4}
- const lh=Math.round(fs*1.22),top=hi===0||hi===1?300:360,blockH=lh*lines.length;let y=top+Math.max(0,(420-blockH)/2);
+ const lh=Math.round(fs*1.22),top=290,blockH=lh*lines.length;let y=top+Math.max(0,(340-blockH)/2);
  x.textAlign="center";x.fillStyle=P.acc;x.font="700 24px Manrope, sans-serif";if("letterSpacing" in x)x.letterSpacing="5px";x.fillText(U("affH").toUpperCase(),W/2,y);if("letterSpacing" in x)x.letterSpacing="0px";
  y+=30;x.fillStyle=P.txt;x.font=fs+"px Marcellus, serif";x.shadowColor=P.txt==="#ffffff"?"rgba(20,10,50,.35)":"rgba(255,255,255,.5)";x.shadowBlur=18;
  for(const l of lines){y+=lh;x.fillText(l,W/2,y)}x.shadowBlur=0;x.textAlign="left";
